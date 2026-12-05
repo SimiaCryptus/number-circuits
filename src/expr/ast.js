@@ -6,7 +6,7 @@ export const Atom = () => ({ type: '1' });
 export const Add = (...children) => ({ type: '+', children });
 export const Mul = (...children) => ({ type: '*', children });
 export const Pow = (base, exp) => ({ type: '^', children: [base, exp] });
-export const Fact = x => ({ type: '!', children: [x] });
+export const Fact = (x) => ({ type: '!', children: [x] });
 export const node = (op, children) => ({ type: op, children });
 
 export const ALL_OPS = { pow: true, fact: true };
@@ -22,9 +22,12 @@ export function factorial(n) {
 
 export function evaluate(n) {
   switch (n.type) {
-    case '1': return 1;
-    case '!': return factorial(evaluate(n.children[0]));
-    case '^': return evaluate(n.children[0]) ** evaluate(n.children[1]);
+    case '1':
+      return 1;
+    case '!':
+      return factorial(evaluate(n.children[0]));
+    case '^':
+      return evaluate(n.children[0]) ** evaluate(n.children[1]);
   }
   let acc = n.type === '+' ? 0 : 1;
   for (const c of n.children) acc = n.type === '+' ? acc + evaluate(c) : acc * evaluate(c);

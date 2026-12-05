@@ -9,14 +9,22 @@ export function costBound(N) {
 
 // Derivations: [op, x, a, y, b] for binary ops ('+', '*', '^'); ['!', x, k] for factorial (same cost).
 export class Aggregator {
-  constructor({ N = 1000, K, mode = 'value', minimalOnly = true, includeIdentity = false, maxTrees = 2000, ops = {} } = {}) {
+  constructor({
+    N = 1000,
+    K,
+    mode = 'value',
+    minimalOnly = true,
+    includeIdentity = false,
+    maxTrees = 2000,
+    ops = {},
+  } = {}) {
     Object.assign(this, { N, K: K ?? costBound(N), mode, minimalOnly, includeIdentity, maxTrees });
     this.pow = !!ops.pow;
     this.fact = !!ops.fact;
     this.store = new Store();
     this.level = 0;
-    this.sorted = new Map();   // cost -> sorted values
-    this.best = new Map();     // value -> minimal cost found
+    this.sorted = new Map(); // cost -> sorted values
+    this.best = new Map(); // value -> minimal cost found
     this.treeAsts = new Map(); // "v:k" -> canonical ASTs (tree mode)
   }
 
@@ -49,15 +57,20 @@ export class Aggregator {
       const add = (op, x, a, y, b, v) => {
         if (this.dominated(v, k)) return;
         let e = found.get(v);
-        if (!e) { e = { value: v, cost: k, count: 0, derivations: [] }; found.set(v, e); }
-        const cl = this.store.get(x, a).count, cr = this.store.get(y, b).count;
-        e.count += (op !== '^' && a === b && x === y) ? cl * (cl + 1) / 2 : cl * cr;
+        if (!e) {
+          e = { value: v, cost: k, count: 0, derivations: [] };
+          found.set(v, e);
+        }
+        const cl = this.store.get(x, a).count,
+          cr = this.store.get(y, b).count;
+        e.count += op !== '^' && a === b && x === y ? (cl * (cl + 1)) / 2 : cl * cr;
         e.derivations.push([op, x, a, y, b]);
       };
 
       for (let a = 1; 2 * a <= k; a++) {
         const b = k - a;
-        const A = this.sorted.get(a), B = this.sorted.get(b);
+        const A = this.sorted.get(a),
+          B = this.sorted.get(b);
         if (!A || !B || !A.length || !B.length) continue;
         for (const x of A) {
           if (x + B[0] > N && x * B[0] > N) break;
@@ -79,7 +92,8 @@ export class Aggregator {
         // Not commutative: try every split in both orders.
         for (let a = 1; a < k; a++) {
           const b = k - a;
-          const A = this.sorted.get(a), B = this.sorted.get(b);
+          const A = this.sorted.get(a),
+            B = this.sorted.get(b);
           if (!A || !B) continue;
           for (const x of A) {
             if (x === 1 && !this.includeIdentity) continue;
@@ -102,7 +116,10 @@ export class Aggregator {
       this.store.add(e);
       if (!this.best.has(e.value)) this.best.set(e.value, k);
     }
-    this.sorted.set(k, entries.map(e => e.value));
+    this.sorted.set(
+      k,
+      entries.map((e) => e.value)
+    );
     return { level: k, K: this.K, newValues: entries.length, totalValues: this.best.size, entries };
   }
 
@@ -130,7 +147,7 @@ export class Aggregator {
 
   buildTrees(e) {
     const map = new Map();
-    const put = t => {
+    const put = (t) => {
       const s = print(t);
       if (!map.has(s)) map.set(s, t);
       return map.size >= this.maxTrees;
@@ -138,11 +155,13 @@ export class Aggregator {
     if (e.derivations.length === 0) {
       map.set('1', Atom());
     } else {
-      outer:
-      for (const d of e.derivations) {
+      outer: for (const d of e.derivations) {
         if (d[0] === '!') {
           for (const t of this.treeAsts.get(`${d[1]}:${d[2]}`) || []) {
-            if (put(canonicalize(node('!', [t])))) { e.truncated = true; break outer; }
+            if (put(canonicalize(node('!', [t])))) {
+              e.truncated = true;
+              break outer;
+            }
           }
           continue;
         }
@@ -152,7 +171,10 @@ export class Aggregator {
         const same = op !== '^' && x === y && a === b;
         for (let i = 0; i < L.length; i++) {
           for (let j = same ? i : 0; j < R.length; j++) {
-            if (put(canonicalize(node(op, [L[i], R[j]])))) { e.truncated = true; break outer; }
+            if (put(canonicalize(node(op, [L[i], R[j]])))) {
+              e.truncated = true;
+              break outer;
+            }
           }
         }
       }

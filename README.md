@@ -1,10 +1,10 @@
 # Number Circuits
 
-*What is the cheapest way to build a number out of nothing but the digit 1?*
+_What is the cheapest way to build a number out of nothing but the digit 1?_
 
 Number Circuits is a small interactive experiment that explores this question. You are given one building block, the number **1**, and two operations, **addition** and **multiplication**. Parentheses are allowed to group things. Nothing else is permitted: no other digits, no subtraction, no division, no powers, and no gluing digits together (so you can't write "11").
 
-Every whole number can be built under these rules. The question is how *cheaply*.
+Every whole number can be built under these rules. The question is how _cheaply_.
 
 ---
 
@@ -24,9 +24,9 @@ The "price" of an expression is simply **how many 1s it contains**. Operators an
 
 Here is how the first few numbers compare:
 
-| Number | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|--------|---|---|---|---|---|---|---|---|---|----|----|----|
-| Cheapest cost | 1 | 2 | 3 | 4 | 5 | 5 | 6 | 6 | 6 | 7 | 8 | 7 |
+| Number        | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  |
+| ------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cheapest cost | 1   | 2   | 3   | 4   | 5   | 5   | 6   | 6   | 6   | 7   | 8   | 7   |
 
 Notice that cost does not grow smoothly. The number 11 costs 8, yet the larger number 12 costs only 7, because 12 breaks neatly into factors (for example 3 × 4) while 11 does not. Prime numbers and their neighbours tend to be the awkward ones. Numbers with many small factors tend to be cheap.
 
@@ -34,8 +34,8 @@ Notice that cost does not grow smoothly. The number 11 costs 8, yet the larger n
 
 ## Some patterns worth knowing
 
-- **Threes are the most efficient way to grow.** Multiplying together groups of `(1+1+1)` gives the biggest numbers for the fewest 1s. With about *k* ones, the largest number you can reach is roughly 3 raised to the power *k/3*.
-- **Costs grow slowly.** A number *n* never needs more than about 3 × log₂(*n*) ones, and it always needs at least about 3 × log₃(*n*). Even very large numbers are therefore cheap to build compared to their size.
+- **Threes are the most efficient way to grow.** Multiplying together groups of `(1+1+1)` gives the biggest numbers for the fewest 1s. With about _k_ ones, the largest number you can reach is roughly 3 raised to the power _k/3_.
+- **Costs grow slowly.** A number _n_ never needs more than about 3 × log₂(_n_) ones, and it always needs at least about 3 × log₃(_n_). Even very large numbers are therefore cheap to build compared to their size.
 - **Many recipes, one answer.** A given number usually has several different cheapest expressions. Some of those expressions look quite different from one another, and the project can list all of them.
 - **Wasteful tricks don't help.** Multiplying by 1 changes nothing but adds cost, so cheapest expressions never contain it.
 
@@ -79,7 +79,7 @@ Beside the table you'll find:
 
 Advanced options let you cap the numbers examined, limit the cost searched, and switch between a fast mode (finds costs and recipes) and an exhaustive mode (lists every distinct way of building a number, practical only for small costs).
 
-*Note: the page uses modern web features that browsers only allow when it is opened through a web server rather than by double-clicking the file. If it appears blank, ask whoever shared it with you how to serve it locally.*
+_Note: the page uses modern web features that browsers only allow when it is opened through a web server rather than by double-clicking the file. If it appears blank, ask whoever shared it with you how to serve it locally._
 
 ---
 

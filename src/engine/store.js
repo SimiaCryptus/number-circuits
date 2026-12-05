@@ -1,7 +1,7 @@
 export class Store {
   constructor() {
     this.byValue = new Map(); // value -> Map<cost, Entry>
-    this.byCost = new Map();  // cost  -> Map<value, Entry>
+    this.byCost = new Map(); // cost  -> Map<value, Entry>
   }
   add(e) {
     if (!this.byValue.has(e.value)) this.byValue.set(e.value, new Map());

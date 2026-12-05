@@ -1,4 +1,4 @@
-const PREC = { '+': 1, '*': 2, '^': 3, '!': 4, '1': 5 };
+const PREC = { '+': 1, '*': 2, '^': 3, '!': 4, 1: 5 };
 
 // full=true: parenthesize every non-root operator node.
 export function print(n, { full = false } = {}) {
@@ -12,8 +12,8 @@ function wrap(c, need, full) {
 
 function str(n, full) {
   if (n.type === '1') return '1';
-  const nonAtom = c => c.type !== '1';
-  const pc = c => PREC[c.type];
+  const nonAtom = (c) => c.type !== '1';
+  const pc = (c) => PREC[c.type];
   switch (n.type) {
     case '!': {
       const c = n.children[0];
@@ -26,8 +26,8 @@ function str(n, full) {
       return `${lb}^${re}`;
     }
     case '*':
-      return n.children.map(c => wrap(c, full ? nonAtom(c) : c.type === '+', full)).join('*');
+      return n.children.map((c) => wrap(c, full ? nonAtom(c) : c.type === '+', full)).join('*');
     default:
-      return n.children.map(c => wrap(c, full && nonAtom(c), full)).join('+');
+      return n.children.map((c) => wrap(c, full && nonAtom(c), full)).join('+');
   }
 }

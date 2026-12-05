@@ -15,13 +15,13 @@ Every positive integer `n` has at least one such representation, `1 + 1 + ... + 
 
 ### Examples for 6
 
-| Expression                        | Cost (number of 1s) |
-|-----------------------------------|---------------------|
-| `1+1+1+1+1+1`                     | 6                   |
-| `(1+1) * (1+1+1)`                 | 5                   |
-| `((1+1) * (1+1)) + (1+1)`         | 6                   |
-| `(1+1) * (1+1) * (1+1)`           | 6                   |
-| `((1+1+1) * (1+1)) * 1`           | 6                   |
+| Expression                | Cost (number of 1s) |
+| ------------------------- | ------------------- |
+| `1+1+1+1+1+1`             | 6                   |
+| `(1+1) * (1+1+1)`         | 5                   |
+| `((1+1) * (1+1)) + (1+1)` | 6                   |
+| `(1+1) * (1+1) * (1+1)`   | 6                   |
+| `((1+1+1) * (1+1)) * 1`   | 6                   |
 
 The minimal cost for 6 is **5**, reached by `(1+1) * (1+1+1)`.
 
@@ -33,14 +33,14 @@ The minimal cost for 6 is **5**, reached by `(1+1) * (1+1+1)`.
 - **Cost**: the number of atoms (leaves) in the tree. Operators and parentheses are free.
   (Alternative cost models, such as counting operators or tree depth, can be added later; see section 9.)
 - **Minimal cost** `C(n)`: the smallest cost of any tree whose value is `n`.
-  This is known as the *integer complexity* of `n` (OEIS **A005245**).
+  This is known as the _integer complexity_ of `n` (OEIS **A005245**).
 - **Minimal representation**: any tree with value `n` and cost `C(n)`.
 
 ### Known reference values (for testing)
 
-| n    | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|------|---|---|---|---|---|---|---|---|---|----|----|----|----|----|----|----|----|----|----|----|
-| C(n) | 1 | 2 | 3 | 4 | 5 | 5 | 6 | 6 | 6 | 7  | 8  | 7  | 8  | 8  | 8  | 8  | 9  | 8  | 9  | 9  |
+| n    | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  | 14  | 15  | 16  | 17  | 18  | 19  | 20  |
+| ---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C(n) | 1   | 2   | 3   | 4   | 5   | 5   | 6   | 6   | 6   | 7   | 8   | 7   | 8   | 8   | 8   | 8   | 9   | 8   | 9   | 9   |
 
 ### Known bounds
 
@@ -77,7 +77,7 @@ Build the levels in increasing `k`. Each level depends only on lower levels, so 
 
 The number of distinct trees grows roughly exponentially (Catalan numbers times `2^(k-1)`), so the aggregator supports two modes:
 
-- **Value mode (default, fast)**: for each cost `k`, store only the *set of values* reachable at cost `k`, plus one or more back-pointers `(op, a, leftValue, rightValue)` describing how each value was reached. Trees are reconstructed on demand. This is sufficient for computing `C(n)` and enumerating minimal representations.
+- **Value mode (default, fast)**: for each cost `k`, store only the _set of values_ reachable at cost `k`, plus one or more back-pointers `(op, a, leftValue, rightValue)` describing how each value was reached. Trees are reconstructed on demand. This is sufficient for computing `C(n)` and enumerating minimal representations.
 - **Tree mode (exhaustive, slow)**: materialize every canonical tree per `(value, cost)`. Only feasible for small `K` (roughly `K <= 12`), but useful for exploring and counting all representations.
 
 Counting the number of trees per `(value, cost)` can be done in value mode without materializing trees, by summing counts over back-pointers.

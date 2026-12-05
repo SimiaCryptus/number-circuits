@@ -25,7 +25,10 @@ export function records(rows) {
   for (const r of rows) {
     const rec = m.get(r.cost);
     if (!rec) m.set(r.cost, { cost: r.cost, smallest: r.n, largest: r.n });
-    else { rec.smallest = Math.min(rec.smallest, r.n); rec.largest = Math.max(rec.largest, r.n); }
+    else {
+      rec.smallest = Math.min(rec.smallest, r.n);
+      rec.largest = Math.max(rec.largest, r.n);
+    }
   }
   return [...m.values()].sort((a, b) => a.cost - b.cost);
 }
@@ -35,11 +38,15 @@ export function topOps(store, n) {
   const e = store.get(n, c);
   if (!e) return [];
   if (!e.derivations.length) return ['atom'];
-  return [...new Set(e.derivations.map(d => d[0]))];
+  return [...new Set(e.derivations.map((d) => d[0]))];
 }
 
 export function toJSON(rows) {
-  return JSON.stringify(rows.map(({ n, cost, count, example }) => ({ n, cost, count, example })), null, 1);
+  return JSON.stringify(
+    rows.map(({ n, cost, count, example }) => ({ n, cost, count, example })),
+    null,
+    1
+  );
 }
 
 export function toCSV(rows) {

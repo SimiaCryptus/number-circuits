@@ -23,11 +23,10 @@ export function treesFor(store, v, k, limit = 100) {
     const e = store.get(v, k);
     let out = [];
     if (e) {
-      if (e.trees && e.trees.length) out = e.trees.slice(0, limit * 4).map(s => parse(s));
+      if (e.trees && e.trees.length) out = e.trees.slice(0, limit * 4).map((s) => parse(s));
       else if (v === 1 && k === 1) out = [Atom()];
       else {
-        outer:
-        for (const d of e.derivations) {
+        outer: for (const d of e.derivations) {
           if (d[0] === '!') {
             for (const t of build(d[1], d[2])) {
               out.push(node('!', [t]));
@@ -36,7 +35,8 @@ export function treesFor(store, v, k, limit = 100) {
             continue;
           }
           const [op, x, a, y, b] = d;
-          const L = build(x, a), R = build(y, b);
+          const L = build(x, a),
+            R = build(y, b);
           const same = op !== '^' && x === y && a === b;
           for (let i = 0; i < L.length; i++) {
             for (let j = same ? i : 0; j < R.length; j++) {

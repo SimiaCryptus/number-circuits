@@ -13,7 +13,10 @@ test('recurrence matches A005245', () => {
 
 test('value mode matches A005245', () => {
   const agg = new Aggregator({ N: 20 }).run();
-  eq(minimalTable(agg.store).map(r => r.cost), REF);
+  eq(
+    minimalTable(agg.store).map((r) => r.cost),
+    REF
+  );
 });
 
 test('value mode matches recurrence up to 1000', () => {
@@ -33,7 +36,10 @@ test('full mode spectrum of 6', () => {
 test('tree mode: 6 has one canonical minimal tree', () => {
   const agg = new Aggregator({ N: 20, K: 9, mode: 'tree', minimalOnly: false }).run();
   eq(agg.store.get(6, 5).trees, ['(1+1)*(1+1+1)']);
-  eq(minimalTable(agg.store).map(r => r.cost), REF);
+  eq(
+    minimalTable(agg.store).map((r) => r.cost),
+    REF
+  );
 });
 
 test('reconstruct minimal trees of 6', () => {
@@ -43,13 +49,14 @@ test('reconstruct minimal trees of 6', () => {
 test('recurrence with factorial: C(6) = 3', () => eq(complexityTable(6, { fact: true }).C[6], 3));
 test('recurrence with exponent: C(8) = 5', () => eq(complexityTable(8, { pow: true }).C[8], 5));
 test('value mode with ^ and ! matches recurrence up to 500', () => {
-   const N = 500, ops = { pow: true, fact: true };
-   const agg = new Aggregator({ N, ops }).run();
-   const t = complexityTable(N, ops);
-   for (const r of minimalTable(agg.store)) eq(r.cost, t.C[r.n], `n=${r.n}`);
-   eq(minimalTable(agg.store).length, N);
+  const N = 500,
+    ops = { pow: true, fact: true };
+  const agg = new Aggregator({ N, ops }).run();
+  const t = complexityTable(N, ops);
+  for (const r of minimalTable(agg.store)) eq(r.cost, t.C[r.n], `n=${r.n}`);
+  eq(minimalTable(agg.store).length, N);
 });
 test('tree mode with factorial: 720 = 3!!', () => {
-   const agg = new Aggregator({ N: 720, K: 3, mode: 'tree', ops: { fact: true } }).run();
-   ok(agg.store.get(720, 3).trees.includes('(1+1+1)!!'));
+  const agg = new Aggregator({ N: 720, K: 3, mode: 'tree', ops: { fact: true } }).run();
+  ok(agg.store.get(720, 3).trees.includes('(1+1+1)!!'));
 });

@@ -1,7 +1,10 @@
 import { Atom, Add, Mul, Pow, Fact, ALL_OPS } from './ast.js';
 
 export class ParseError extends Error {
-  constructor(message, pos) { super(message); this.pos = pos; }
+  constructor(message, pos) {
+    super(message);
+    this.pos = pos;
+  }
 }
 
 // expr    := term ('+' term)*
@@ -11,17 +14,28 @@ export class ParseError extends Error {
 // factor  := '1' | '(' expr ')'
 export function parse(src, ops = ALL_OPS) {
   let i = 0;
-  const skip = () => { while (i < src.length && /\s/.test(src[i])) i++; };
-  const peek = () => { skip(); return src[i]; };
+  const skip = () => {
+    while (i < src.length && /\s/.test(src[i])) i++;
+  };
+  const peek = () => {
+    skip();
+    return src[i];
+  };
 
   function expr() {
     let left = term();
-    while (peek() === '+') { i++; left = Add(left, term()); }
+    while (peek() === '+') {
+      i++;
+      left = Add(left, term());
+    }
     return left;
   }
   function term() {
     let left = power();
-    while (peek() === '*') { i++; left = Mul(left, power()); }
+    while (peek() === '*') {
+      i++;
+      left = Mul(left, power());
+    }
     return left;
   }
   function power() {
@@ -44,7 +58,10 @@ export function parse(src, ops = ALL_OPS) {
   }
   function factor() {
     const ch = peek();
-    if (ch === '1') { i++; return Atom(); }
+    if (ch === '1') {
+      i++;
+      return Atom();
+    }
     if (ch === '(') {
       i++;
       const e = expr();

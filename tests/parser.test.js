@@ -11,7 +11,13 @@ test('print minimal parens', () => eq(print(parse('((1+1))*(1+(1))')), '(1+1)*(1
 test('print full parens', () => eq(print(parse('1+1+1'), { full: true }), '(1+1)+1'));
 
 const errAt = (src, pos) => {
-  try { parse(src); } catch (e) { ok(e instanceof ParseError); eq(e.pos, pos); return; }
+  try {
+    parse(src);
+  } catch (e) {
+    ok(e instanceof ParseError);
+    eq(e.pos, pos);
+    return;
+  }
   throw new Error('expected error');
 };
 test('error: trailing +', () => errAt('1+', 2));
@@ -26,10 +32,20 @@ test('factorial binds tighter than ^', () => eq(evaluate(parse('(1+1)^(1+1+1)!')
 test('print power parens', () => eq(print(parse('((1+1)^(1+1))^(1+1)')), '((1+1)^(1+1))^(1+1)'));
 test('print factorial', () => eq(print(parse('((1+1+1)!)!')), '(1+1+1)!!'));
 test('error: pow disabled', () => {
-   try { parse('1^1', { pow: false, fact: true }); } catch (e) { eq(e.pos, 1); return; }
-   throw new Error('expected error');
+  try {
+    parse('1^1', { pow: false, fact: true });
+  } catch (e) {
+    eq(e.pos, 1);
+    return;
+  }
+  throw new Error('expected error');
 });
 test('error: fact disabled', () => {
-   try { parse('1!', { pow: true, fact: false }); } catch (e) { eq(e.pos, 1); return; }
-   throw new Error('expected error');
+  try {
+    parse('1!', { pow: true, fact: false });
+  } catch (e) {
+    eq(e.pos, 1);
+    return;
+  }
+  throw new Error('expected error');
 });
