@@ -1,28 +1,28 @@
 1
-00:00:05,382 --> 00:00:12,742
+00:00:04,527 --> 00:00:11,887
 The Browser tab computes the entire integer complexity landscape in a background Web Worker while keeping the interface responsive.
 
 2
-00:00:13,202 --> 00:00:22,242
+00:00:12,345 --> 00:00:21,385
 Let's set N to three hundred and press Run. As each cost level finishes, the table, scatter plot, and records card stream in live.
 
 3
-00:00:23,724 --> 00:00:38,124
+00:00:22,660 --> 00:00:37,060
 On the right, every dot plots C of n between the theoretical lower bound three log base three of n and the upper bound three log base two of n. Below it, the Records card tracks the smallest and largest number at each cost.
 
 4
-00:00:38,584 --> 00:00:49,064
+00:00:37,520 --> 00:00:48,000
 Clicking any row—like twenty-four—opens its detail panel with top-level operators, its cost spectrum, every minimal canonical tree, and a visual circuit diagram.
 
 5
-00:00:52,192 --> 00:01:01,872
+00:00:49,463 --> 00:00:59,143
 We can sort the table by number of representations. Clicking the header twice puts the richest numbers at the top—like integers with dozens of distinct minimal circuits.
 
 6
-00:01:06,172 --> 00:01:15,372
+00:01:00,700 --> 00:01:09,900
 Use the pager buttons to browse further down the list, or click Export JSON and Export CSV to save the full table for offline analysis.
 
 7
-00:01:17,519 --> 00:01:26,319
+00:01:11,487 --> 00:01:20,287
 In our final episode, we switch to exhaustive tree mode, compare extra operations across the landscape, and customize the live CSS theme.
 

@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:02.922 --> 00:00:13.322
+00:00:02.750 --> 00:00:13.150
 Welcome to Number Circuits, an interactive lab for integer complexity. Every whole number must be built from nothing but the digit one, addition, and multiplication.
 
 2
-00:00:13.780 --> 00:00:23.860
+00:00:13.607 --> 00:00:23.687
 Here is six built as two times three. It uses only five ones, which the calculator confirms is minimal, alongside its canonical form and circuit tree.
 
 3
-00:00:24.840 --> 00:00:33.640
+00:00:24.689 --> 00:00:33.489
 Clicking the seven chip adds seven ones in a row. The calculator immediately flags it as non-minimal and shows a cheaper six-one recipe.
 
 4
-00:00:34.574 --> 00:00:44.894
+00:00:34.415 --> 00:00:44.735
 Multiplying threes is the fastest way to grow. Three times three times three reaches twenty-seven using only nine ones, right on the theoretical lower bound.
 
 5
-00:00:45.817 --> 00:00:55.177
+00:00:45.570 --> 00:00:54.930
 Gluing digits together is forbidden. Typing eleven triggers a live syntax diagnostic highlighting the exact character where the expression breaks.
 
 6
-00:00:55.952 --> 00:01:04.672
+00:00:55.619 --> 00:01:04.339
 Let's type a custom circuit for twelve: three times four. That costs seven ones—actually cheaper than eleven, which costs eight.
 
 7
-00:01:05.603 --> 00:01:13.043
+00:01:05.275 --> 00:01:12.715
 In the next episode, we flip the calculator around to search minimal circuits for any integer and unlock extra operations.
 
