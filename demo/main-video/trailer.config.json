@@ -1,0 +1,68 @@
+{
+  "projectName": "Number Circuits",
+  "tagline": "What is the cheapest way to build a number using only 1s, addition, and multiplication?",
+  "repoUrl": "math.cognotik.com/experiments/number-circuits/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0e0b1a",
+    "surface": "#1c1730",
+    "brand": "#b084ff",
+    "accent": "#5ce1e6",
+    "accentPink": "#f472b6",
+    "text": "#f3f1fa",
+    "textMuted": "#b6aecf"
+  },
+  "intro": {
+    "durationSec": 3.0,
+    "eyebrow": "Cognotik Math",
+    "title": "Number Circuits",
+    "subtitle": "Build any integer from 1s, addition, and multiplication.",
+    "badges": ["Integer Complexity", "Web Worker Search", "Live OKLCH Theme"]
+  },
+  "outro": {
+    "durationSec": 3.6,
+    "heading": "Explore Number Circuits",
+    "subtitle": "Calculate, search, and map integer complexity live in your browser.",
+    "url": "math.cognotik.com/experiments/number-circuits/",
+    "cta": "Launch Lab"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 24,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-calculator-expressions",
+      "label": "Building Numbers from Ones",
+      "startSec": 2.7,
+      "endSec": 24.3
+    },
+    {
+      "slug": "02-reverse-lookup-and-operations",
+      "label": "Reverse Lookup & Exponentiation",
+      "startSec": 32.5,
+      "endSec": 43.4
+    },
+    {
+      "slug": "03-landscape-browser",
+      "label": "Exploring the Integer Landscape",
+      "startSec": 5.1,
+      "endSec": 22.7
+    },
+    {
+      "slug": "04-advanced-search-and-theming",
+      "label": "Real-Time OKLCH Theming",
+      "startSec": 70.3,
+      "endSec": 84.6
+    }
+  ]
+}

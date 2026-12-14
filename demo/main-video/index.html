@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0e0b1a"},{"id":"bgSurface","type":"color","label":"Surface","default":"#1c1730"},{"id":"brandColor","type":"color","label":"Brand","default":"#b084ff"},{"id":"accentColor","type":"color","label":"Accent","default":"#5ce1e6"},{"id":"textColor","type":"color","label":"Text","default":"#f3f1fa"},{"id":"textMuted","type":"color","label":"Muted","default":"#b6aecf"}]'>
+<head>
+  <meta charset="utf-8" />
+  <title>Number Circuits — Main Demo Video</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #0e0b1a); overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #0e0b1a); z-index: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="71" data-width="1920" data-height="1080">
+    <div class="backdrop"></div>
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3,&quot;eyebrow&quot;:&quot;Cognotik Math&quot;,&quot;title&quot;:&quot;Number Circuits&quot;,&quot;subtitle&quot;:&quot;Build any integer from 1s, addition, and multiplication.&quot;,&quot;badges&quot;:[&quot;Integer Complexity&quot;,&quot;Web Worker Search&quot;,&quot;Live OKLCH Theme&quot;]}" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
+    <video id="clip-1" class="clip" src="assets/clips/01-calculator-expressions.mp4" data-start="3" data-duration="21.6" data-media-start="2.7" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
+    <video id="clip-2" class="clip" src="assets/clips/02-reverse-lookup-and-operations.mp4" data-start="24.6" data-duration="10.9" data-media-start="32.5" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
+    <video id="clip-3" class="clip" src="assets/clips/03-landscape-browser.mp4" data-start="35.5" data-duration="17.6" data-media-start="5.1" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
+    <video id="clip-4" class="clip" src="assets/clips/04-advanced-search-and-theming.mp4" data-start="53.1" data-duration="14.3" data-media-start="70.3" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
+    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · Number Circuits&quot;,&quot;title&quot;:&quot;Building Numbers from Ones&quot;}" data-start="3.15" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
+    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · Number Circuits&quot;,&quot;title&quot;:&quot;Reverse Lookup &amp; Exponentiation&quot;}" data-start="24.75" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
+    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · Number Circuits&quot;,&quot;title&quot;:&quot;Exploring the Integer Landscape&quot;}" data-start="35.65" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
+    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · Number Circuits&quot;,&quot;title&quot;:&quot;Real-Time OKLCH Theming&quot;}" data-start="53.25" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
+
+    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.6,&quot;heading&quot;:&quot;Explore Number Circuits&quot;,&quot;subtitle&quot;:&quot;Calculate, search, and map integer complexity live in your browser.&quot;,&quot;url&quot;:&quot;math.cognotik.com/experiments/number-circuits/&quot;,&quot;cta&quot;:&quot;Launch Lab&quot;}" data-start="67.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>
