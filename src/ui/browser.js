@@ -12,7 +12,7 @@ const esc = (s) =>
   String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
 export function initBrowser(root, getOps = () => ({})) {
-  const $ = (s) => root.querySelector(s);
+  const $ = (s) => root.querySelector(s) || document.querySelector(s);
   let worker = null;
   let store = new Store();
   let rows = [];
@@ -79,7 +79,7 @@ export function initBrowser(root, getOps = () => ({})) {
     URL.revokeObjectURL(a.href);
   }
 
-  $('#b-run').onclick = () => {
+  function run() {
     stop();
     store = new Store();
     rows = [];
@@ -114,7 +114,9 @@ export function initBrowser(root, getOps = () => ({})) {
       }
     };
     worker.postMessage(opts);
-  };
+  }
+
+  $('#b-run').onclick = run;
   $('#b-stop').onclick = () => {
     stop();
     $('#b-progress').textContent += ' — stopped';
@@ -147,5 +149,11 @@ export function initBrowser(root, getOps = () => ({})) {
     download('circuits.csv', toCSV(rows), 'text/csv');
   };
   window.addEventListener('themechange', () => drawChart($('#b-chart'), rows));
+  document.addEventListener('themechange', () => drawChart($('#b-chart'), rows));
+  const chartWrap = $('#b-chart-wrap');
+  if (chartWrap && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => drawChart($('#b-chart'), rows)).observe(chartWrap);
+  }
   drawChart($('#b-chart'), rows);
+  return { run, stop, isRunning: () => Boolean(worker) };
 }

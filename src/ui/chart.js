@@ -12,10 +12,11 @@ function themeColor(canvas, name, fallback) {
 
 export function drawChart(canvas, rows) {
   // Draw in logical pixels but back the canvas with device pixels for crispness.
-  const W = +(canvas.dataset.w ??= canvas.width);
-  const H = +(canvas.dataset.h ??= canvas.height);
+  const rect = canvas.getBoundingClientRect();
+  const W = Math.max(240, Math.round(rect.width) || +(canvas.dataset.w ??= canvas.width));
+  const H = Math.max(180, Math.round(rect.height) || +(canvas.dataset.h ??= canvas.height));
   const dpr = window.devicePixelRatio || 1;
-  if (canvas.width !== Math.round(W * dpr)) {
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
   }
