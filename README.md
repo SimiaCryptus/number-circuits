@@ -1,124 +1,72 @@
 # Number Circuits
 
-_What is the cheapest way to build a number out of nothing but the digit 1?_
+_What is the cheapest way to build a positive integer using nothing but the digit `1`, addition, multiplication, and optional exponentiation and factorials?_
 
-Number Circuits is a small interactive experiment that explores this question. You are given one building block, the number **1**, and two operations, **addition** and **multiplication**. Parentheses are allowed to group things. Nothing else is permitted: no other digits, no subtraction, no division, no powers, and no gluing digits together (so you can't write "11").
-
-Every whole number can be built under these rules. The question is how _cheaply_.
+Number Circuits is an interactive calculator and landscape explorer for **Mahler–Popken integer complexity** (OEIS [A005245](https://oeis.org/A005245)). Every `1` costs one point; operators and parentheses are free. Type any expression to inspect its circuit tree and minimality, reverse-lookup any integer's optimal recipes, or run a live Web Worker search to map the jagged complexity landscape across thousands of numbers.
 
 ---
 
-## The idea in a minute
+## What You're Seeing (Quick Visual Guide)
 
-The simplest way to build the number 6 is to add six ones together:
-
-    1 + 1 + 1 + 1 + 1 + 1
-
-That uses six 1s. But there is a shorter way:
-
-    (1 + 1) * (1 + 1 + 1)
-
-That is 2 times 3, which also makes 6, and it uses only **five** 1s.
-
-The "price" of an expression is simply **how many 1s it contains**. Operators and parentheses are free. The cheapest price at which a number can be built is called that number's **minimal cost**. For 6 the minimal cost is 5, and no expression with four or fewer 1s can reach 6.
-
-Here is how the first few numbers compare:
-
-| Number        | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  |
-| ------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cheapest cost | 1   | 2   | 3   | 4   | 5   | 5   | 6   | 6   | 6   | 7   | 8   | 7   |
-
-Notice that cost does not grow smoothly. The number 11 costs 8, yet the larger number 12 costs only 7, because 12 breaks neatly into factors (for example 3 × 4) while 11 does not. Prime numbers and their neighbours tend to be the awkward ones. Numbers with many small factors tend to be cheap.
+- **Calculator View (`1+1 Calculator`):** Evaluates expressions built from `1`, `+`, `*` (plus optional `^` and `!`), prints their canonical flattened form, reports whether they achieve minimal cost $C(n)$, and draws an interactive nested **circuit tree** showing every sub-expression's value.
+- **Reverse Lookup (`Integer → minimal reps`):** Enter any positive integer $n \le 20{,}000$ to compute $C(n)$, inspect an optimal circuit tree, and list up to $100$ distinct canonical minimal representations (for $n \le 5{,}000$).
+- **Landscape Table (`▦ Browser`):** A sortable, paginated table of every integer up to $N$ showing its minimal cost $C(n)$, representation count (`#reps`), and a canonical example. Clicking any row opens its full detail card, top-level operators, cost spectrum, and circuit tree.
+- **Cost vs. n Chart & Records:** Plots every $(n, C(n))$ against the classical theoretical lower bound $3 \log_3(n)$ and upper bound $3 \log_2(n)$, alongside live **Records** tables for the smallest and largest integers at each cost $k$ (OEIS [A005520](https://oeis.org/A005520) and [A000792](https://oeis.org/A000792)).
+- **HUD Telemetry (`cost k/K, M values`):** Streams level-by-level progress from the background Web Worker while keeping the UI responsive.
 
 ---
 
-## Some patterns worth knowing
+## Try These First (3 Signature Recipes)
 
-- **Threes are the most efficient way to grow.** Multiplying together groups of `(1+1+1)` gives the biggest numbers for the fewest 1s. With about _k_ ones, the largest number you can reach is roughly 3 raised to the power _k/3_.
-- **Costs grow slowly.** A number _n_ never needs more than about 3 × log₂(_n_) ones, and it always needs at least about 3 × log₃(_n_). Even very large numbers are therefore cheap to build compared to their size.
-- **Many recipes, one answer.** A given number usually has several different cheapest expressions. Some of those expressions look quite different from one another, and the project can list all of them.
-- **Wasteful tricks don't help.** Multiplying by 1 changes nothing but adds cost, so cheapest expressions never contain it.
-
----
-
-## What you can do with it
-
-The page has two sections, selected with tabs at the top.
-
-### Calculator
-
-Type an expression made of `1`, `+`, `*`, parentheses and spaces, and the calculator tells you:
-
-- the value of the expression,
-- its cost (how many 1s it contains),
-- a tidied-up standard form of the expression,
-- whether it is the cheapest possible way to make that number and, if not, what the cheapest cost is and an example of a cheaper expression,
-- a tree diagram that shows how the expression is put together.
-
-If you make a typo, it shows you where the problem is.
-
-There is also a second mode. Type an ordinary whole number such as `47`, and the calculator shows you its cheapest expressions.
-
-### Browser
-
-The browser lets you explore the whole landscape of numbers at once. You choose how far to look (for example, every number up to 1000) and press **Run**. A progress indicator shows how the search is going while the page stays responsive, and results appear in a table as they are found.
-
-The table lists, for each number:
-
-- its minimal cost,
-- how many different cheapest recipes exist,
-- an example of one.
-
-You can sort the table and page through it. Clicking a row opens a detail view with every cheapest expression for that number and a breakdown of how many recipes exist at each cost, not only the cheapest.
-
-Beside the table you'll find:
-
-- **A chart** of cost against number, drawn together with the upper and lower theoretical limits so you can see how the real costs sit between them.
-- **Records and curiosities**, such as the smallest number that needs a given cost, the largest number reachable for a given cost, and which numbers are cheapest to build as a sum versus a product.
-- **Export** buttons to save any table as a file for use in a spreadsheet or other tools.
-
-Advanced options let you cap the numbers examined, limit the cost searched, and switch between a fast mode (finds costs and recipes) and an exhaustive mode (lists every distinct way of building a number, practical only for small costs).
-
-_Note: the page uses modern web features that browsers only allow when it is opened through a web server rather than by double-clicking the file. If it appears blank, ask whoever shared it with you how to serve it locally._
+| Recipe | Exact UI Steps | What to Watch For |
+| ------ | -------------- | ----------------- |
+| **1. Why 11 Costs More Than 12** | In **Calculator**, switch mode to **Integer → minimal reps**. Enter `11`, then enter `12`. | $C(11) = 8$ (must end in `+` because $11$ is prime), while the larger number $12 = 3 \times 4$ drops to $C(12) = 7$. |
+| **2. Map the Sandwich Band** | Press **▶ Run** in the top HUD (default `Max integer N = 1000`, `Minimal only` on). | The **Cost vs. n** scatter plot fills in a jagged band between $3 \log_3 n$ and $3 \log_2 n$; powers of $3$ hug the bottom curve while primes ride the top edge. |
+| **3. Collapse the Landscape with `^` & `!`** | Open **⚙ Settings → Circuit → Allowed Operations**, check **`^ Exponent`** and **`! Factorial`**, and press **▶ Run**. | Points plunge _below_ the classical $3 \log_3 n$ curve — for example, $720 = (1+1+1)!!$ drops from cost $19$ to just **$3$**. |
 
 ---
 
-## Background
+## How It Works (Intuition & Core Math)
 
-This puzzle is a known topic in mathematics called **integer complexity**. The cost of a number is its "complexity", and the sequence of costs for 1, 2, 3, … is catalogued in the Online Encyclopedia of Integer Sequences as **A005245**. Related sequences list the smallest and largest numbers for each cost (**A005520** and **A000792**).
+With only `1`, `+`, and `*`, every expression is an arithmetic expression tree whose **cost** is its number of `1`-leaves. The **integer complexity** $C(n)$ is the minimum cost over all trees evaluating to $n$. Because $3^{1/3} \approx 1.442$ maximizes value per atom among integers, products of `(1+1+1)` grow fastest, sandwiching classical complexity between two logarithmic curves for all $n > 1$:
 
-Mathematicians have studied this question since at least the mid-twentieth century. The surprising difficulty is that the rules are so simple, yet the exact cost of a number is hard to predict in general. There are bounds, as described above, but there is no simple formula that tells you the cost of an arbitrary number. The reliable method is to search, building cheap expressions first and working upward, and that is exactly what this project does.
+$$
+3 \log_3(n) \le C(n) \le 3 \log_2(n).
+$$
 
-The project also double-checks its answers against a separate classic method that works out the cost of each number from the costs of smaller numbers, so the two approaches can confirm each other.
+Under the hood, Number Circuits pairs two deterministic dynamic programming engines that cross-check each other:
 
----
+1. **Direct Recurrence** (`src/engine/recurrence.js`) computes $C(n)$ bottom-up for $n = 1 \dots N$ by minimizing over additive splits $a + b = n$, multiplicative factorizations $d \cdot (n/d) = n$, and (when enabled) perfect powers $b^e = n$ and factorials $m! = n$:
+   $$
+   C(n) = \min\!\left(\min_{a+b=n}(C(a)+C(b)),\; \min_{d \mid n}(C(d)+C(n/d)),\; \dots\right).
+   $$
+2. **Cost-Level Aggregator** (`src/engine/aggregator.js`, run in `src/workers/aggregator.worker.js`) sweeps cost levels $k = 1, 2, \dots, K$, combining values from levels $a$ and $k - a$ with commutativity, identity, and dominance pruning, then closing each level under zero-cost `!` when enabled.
 
-## Why it is interesting
-
-- **Simple rules, deep behaviour.** Anyone can understand the game in a minute, yet it connects to open research questions about how addition and multiplication interact.
-- **It exposes the tension between sums and products.** Addition and multiplication pull in different directions. Seeing which one wins for each number gives a feel for the structure of the integers.
-- **It makes the structure of numbers visible.** Primes, highly factorable numbers and awkward neighbours of nice numbers leave clear fingerprints in the table and chart.
-- **It is a playground.** Because the rules are so small, it's easy to ask "what if?" questions, such as what happens if you may also use 2 or 3 as starting blocks, or if you count operators instead of 1s.
-
----
-
-## Who might find it useful
-
-- **Curious people and puzzle fans**, for whom it's a game of finding the thriftiest recipe for a number.
-- **Teachers and students**, as a hands-on way to talk about factors, primes, growth rates, logarithms and the idea that there can be many routes to the same answer.
-- **Mathematicians and hobbyist researchers**, as a quick way to look at data, spot patterns and test ideas about integer complexity without writing their own tools.
-- **Computer scientists**, as an accessible example of how the cost of computing something can differ depending on the approach. This is close in spirit to how real arithmetic circuits are measured.
-- **Anyone who enjoys recreational mathematics** and wants to poke at a small system and see what it does.
+For accessible intuition, a full control-panel decoder, and 5 hands-on browser labs, read the [Background & Learning Guide](./docs/education/01-background.md). For complete equations, pseudocode, parameter tables, and implementation notes, see the [Algorithm & Mathematical Specification](./docs/algorithm-and-math.md).
 
 ---
 
-## Status and where it may go
+## Documentation & Exploration Map
 
-This is an experiment, built up in stages: first the calculator, then the cost search and browser, then the more exhaustive counting, charts and export features.
+| Resource | Audience | Description |
+| -------- | -------- | ----------- |
+| [Background & Learning Guide](./docs/education/01-background.md) | Newcomers & students | Intuition, visual vocabulary, `.exp-settings-popup` control decoder, and 5 Predict → Observe → Explain browser labs. |
+| [Algorithm & Mathematical Specification](./docs/algorithm-and-math.md) | Engineers & mathematicians | Grammar, formal cost/complexity definitions, DP pseudocode, complete parameter table, and discrepancy audit. |
+| [Narrated Demo Video Series](./demo/series/index.html) | Visual learners | 4 narrated video episodes and screenshot walkthroughs covering expressions, reverse lookup, landscape browsing, and theming. |
+| [Mathematical Glossary](../../glossary/index.html) | All readers | Site-wide reference for complexity, dynamic programming, and discrete math terminology. |
+| [Original Design Scratchpad (`idea.md`)](./idea.md) | Historical provenance | Preserved initial brainstorm and architecture notes (superseded by the curated docs above; divergences are audited in `docs/algorithm-and-math.md`). |
 
-Possible future directions include:
+---
 
-- different ways of measuring cost (counting operations, or the depth of the expression),
-- extra starting numbers or extra operations, compared against the basic game,
-- allowing a sub-expression to be reused at no extra cost, which changes the answers and is closer to how real calculations are shared,
-- saving results so that long searches are not lost when the page is closed.
+## Running Locally & Tests
+
+Because Number Circuits uses native ES modules and a module Web Worker, serve the directory over HTTP rather than opening `index.html` via `file://`:
+
+```bash
+# From Math/experiments/number-circuits/
+python3 -m http.server 8000
+# Open http://localhost:8000/index.html
+```
+
+- **In-browser unit test suite:** With the local server running, open `http://localhost:8000/tests/index.html` to run `parser.test.js`, `canonical.test.js`, and `aggregator.test.js` (which cross-checks the aggregator against OEIS A005245 and the direct recurrence).
+- **Static validation script:** `./validate.sh` checks experiment structure from the command line.
