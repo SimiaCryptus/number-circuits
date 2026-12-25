@@ -1,28 +1,28 @@
 1
-00:00:02,615 --> 00:00:11,415
+00:00:02,601 --> 00:00:11,401
 Instead of guessing expressions by hand, the calculator can also work in reverse: give it any integer and it enumerates every minimal circuit.
 
 2
-00:00:11,876 --> 00:00:20,436
+00:00:11,863 --> 00:00:20,423
 Let's switch to Integer mode and look up twelve. We get its minimal cost of seven, every distinct minimal circuit, and a tree diagram.
 
 3
-00:00:21,418 --> 00:00:31,418
+00:00:21,411 --> 00:00:31,411
 Now let's try forty-seven, a prime number. Because it cannot factor directly, every minimal circuit must step through addition, pushing its cost to twelve.
 
 4
-00:00:32,468 --> 00:00:42,628
+00:00:32,381 --> 00:00:42,541
 What if we bend the rules and allow exponentiation? Watch what happens when we look up sixty-four with powers enabled: its cost drops from twelve down to seven.
 
 5
-00:00:43,646 --> 00:00:54,526
+00:00:43,600 --> 00:00:54,480
 Now let's enable factorial as well and look up seven hundred twenty. Six factorial is three factorial, factorial—so seven hundred twenty costs just three ones!
 
 6
-00:00:55,776 --> 00:01:03,856
+00:00:55,442 --> 00:01:03,522
 Switching back to Expression mode, we can enter three factorial, factorial directly and inspect its sleek vertical circuit tree.
 
 7
-00:01:05,073 --> 00:01:10,993
+00:01:04,521 --> 00:01:10,441
 Next, we open the Browser tab to map out the entire integer complexity landscape at once.
 

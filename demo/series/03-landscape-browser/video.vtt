@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:04.208 --> 00:00:11.568
+00:00:04.062 --> 00:00:11.422
 The Browser tab computes the entire integer complexity landscape in a background Web Worker while keeping the interface responsive.
 
 2
-00:00:12.030 --> 00:00:21.070
+00:00:11.879 --> 00:00:20.919
 Let's set N to three hundred and press Run. As each cost level finishes, the table, scatter plot, and records card stream in live.
 
 3
-00:00:22.578 --> 00:00:36.978
+00:00:22.035 --> 00:00:36.435
 On the right, every dot plots C of n between the theoretical lower bound three log base three of n and the upper bound three log base two of n. Below it, the Records card tracks the smallest and largest number at each cost.
 
 4
-00:00:37.445 --> 00:00:47.925
+00:00:36.901 --> 00:00:47.381
 Clicking any row—like twenty-four—opens its detail panel with top-level operators, its cost spectrum, every minimal canonical tree, and a visual circuit diagram.
 
 5
-00:00:49.194 --> 00:00:58.874
+00:00:48.486 --> 00:00:58.166
 We can sort the table by number of representations. Clicking the header twice puts the richest numbers at the top—like integers with dozens of distinct minimal circuits.
 
 6
-00:01:00.025 --> 00:01:09.225
+00:00:59.277 --> 00:01:08.477
 Use the pager buttons to browse further down the list, or click Export JSON and Export CSV to save the full table for offline analysis.
 
 7
-00:01:10.405 --> 00:01:19.205
+00:01:09.611 --> 00:01:18.411
 In our final episode, we switch to exhaustive tree mode, compare extra operations across the landscape, and customize the live CSS theme.
 
