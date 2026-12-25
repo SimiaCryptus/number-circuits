@@ -1,24 +1,24 @@
 1
-00:00:04,656 --> 00:00:14,016
+00:00:04,085 --> 00:00:13,445
 Beyond minimal costs, the Browser supports exhaustive tree enumeration, alternative operation sets, and live CSS custom-property theming.
 
 2
-00:00:14,473 --> 00:00:22,313
+00:00:13,909 --> 00:00:21,749
 Let's switch Mode to tree, uncheck minimal only, and search up to N equals thirty with cost cap K equals seven.
 
 3
-00:00:23,667 --> 00:00:32,947
+00:00:24,785 --> 00:00:34,065
 Clicking twelve now reveals its full cost spectrum across both minimal and non-minimal costs, showing how rapidly the number of distinct circuits grows.
 
 4
-00:00:34,167 --> 00:00:46,567
+00:00:35,245 --> 00:00:47,645
 Now let's return to minimal value mode, enable both exponentiation and factorial, and search up to two hundred. Notice how the scatter plot plunges far below the classic three log base three curve.
 
 5
-00:00:49,434 --> 00:01:02,874
+00:00:52,753 --> 00:01:06,193
 Finally, every visual element on the page—including the live canvas chart—is driven by a single CSS custom property, dash-dash hue. Sweeping the theme slider recolors the entire app in real time.
 
 6
-00:01:04,201 --> 00:01:13,481
+00:01:07,370 --> 00:01:16,650
 That wraps up our tour of Number Circuits. Explore the source, try your own expressions, and discover how simple rules create rich arithmetic structure.
 

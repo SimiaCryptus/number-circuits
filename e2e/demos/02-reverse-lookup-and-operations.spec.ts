@@ -1,12 +1,15 @@
 import { test, expect } from "@playwright/test";
 import {
+  closeSettings,
   demoReplaceInput,
   demoSelect,
   demoSetCheckbox,
   installDemoCursor,
+  openSettings,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -72,7 +75,7 @@ test("Episode 2: Reverse integer lookup, exponents, and factorials", async ({ pa
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#c-output .kv")).toBeVisible();
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -92,14 +95,18 @@ test("Episode 2: Reverse integer lookup, exponents, and factorials", async ({ pa
   await demo.capture(page, "reverse-47-prime", "Prime n = 47 requires addition steps, raising C(47) to 12.");
 
   await narrator.speakDuring(page, NARRATION.enablePow, async () => {
-    await demoSetCheckbox(page, "#op-pow", true, paced, 300);
+    await openSettings(page, paced, 220);
+    await demoSetCheckbox(page, "#op-pow", true, paced, 250);
+    await closeSettings(page, paced, 200);
     await demoReplaceInput(page, "#c-input", "64", paced, 450);
     await expect(page.locator("#c-output")).toContainText("^");
   });
   await demo.capture(page, "pow-64", "With exponentiation enabled, 64 drops to cost 7.");
 
   await narrator.speakDuring(page, NARRATION.enableFact, async () => {
-    await demoSetCheckbox(page, "#op-fact", true, paced, 300);
+    await openSettings(page, paced, 220);
+    await demoSetCheckbox(page, "#op-fact", true, paced, 250);
+    await closeSettings(page, paced, 200);
     await demoReplaceInput(page, "#c-input", "720", paced, 450);
     await expect(page.locator("#c-output")).toContainText("720");
     await expect(page.locator("#c-output")).toContainText("!");

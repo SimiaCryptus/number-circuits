@@ -1,13 +1,18 @@
 import { test, expect } from "@playwright/test";
 import {
+  closeSettings,
   demoClick,
   demoReplaceInput,
   goToTab,
   installDemoCursor,
+  openSettings,
   runBrowserSearch,
+  selectSettingsTab,
+  setSettingsDock,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -73,13 +78,16 @@ test("Episode 3: Browser search, Cost vs. n chart, row details, and sorting", as
   });
 
   await page.goto(appUrl);
+  await waitForAppReady(page);
   await goToTab(page, "browser", paced, 350);
   await expect(page.locator("#browser")).toHaveClass(/active/);
 
   await narrator.say(page, NARRATION.intro);
 
   await narrator.speakDuring(page, NARRATION.runSearch, async () => {
-    await demoReplaceInput(page, "#b-N", "300", paced, 250);
+    await openSettings(page, paced, 200);
+    await demoReplaceInput(page, "#b-N", "300", paced, 220);
+    await closeSettings(page, paced, 200);
     await runBrowserSearch(page, paced, 400);
     await expect(page.locator("#b-table tbody tr")).toHaveCount(50);
     await expect(page.locator("#b-records table tr").nth(2)).toBeVisible();
@@ -108,8 +116,12 @@ test("Episode 3: Browser search, Cost vs. n chart, row details, and sorting", as
   await demo.capture(page, "sorted-by-reps", "Table sorted descending by #reps with the top entry inspected.");
 
   await narrator.speakDuring(page, NARRATION.pageAndExport, async () => {
-    await demoClick(page, page.locator("#b-next"), paced, 400);
+    await demoClick(page, page.locator("#b-next"), paced, 350);
     await expect(page.locator("#b-page")).toContainText("2 /");
+    await setSettingsDock(page, true, paced, 220);
+    await selectSettingsTab(page, "tab-tools", paced, 250);
+    await expect(page.locator("#b-json")).toBeVisible();
+    await expect(page.locator("#b-csv")).toBeVisible();
   });
   await demo.capture(page, "paged-table", "Second page of results with JSON and CSV export controls.");
 

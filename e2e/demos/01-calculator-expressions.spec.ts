@@ -6,6 +6,7 @@ import {
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -71,7 +72,7 @@ test("Episode 1: Calculator expressions, minimal cost, and circuit trees", async
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#c-output .kv")).toBeVisible();
+  await waitForAppReady(page);
   await expect(page.locator("#c-output .tree")).toBeVisible();
 
   await narrator.say(page, NARRATION.intro);

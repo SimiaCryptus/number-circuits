@@ -17,6 +17,8 @@ export { demoClick, demoSelect, demoType, installDemoCursor };
 
 const PROJECT_NAME = "number-circuits";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
+const EXPERIMENT_REL_URL = "/experiments/number-circuits/index.html";
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -48,13 +50,17 @@ interface StaticServer {
 }
 
 async function startStaticAppServer(): Promise<StaticServer> {
+  const mathRootPrefix = MATH_ROOT.endsWith(path.sep)
+    ? MATH_ROOT
+    : `${MATH_ROOT}${path.sep}`;
+
   const server: Server = createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
     const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    let filePath = path.resolve(REPO_ROOT, rel);
+    let filePath = path.resolve(MATH_ROOT, rel);
 
-    if (!filePath.startsWith(REPO_ROOT)) {
+    if (filePath !== MATH_ROOT && !filePath.startsWith(mathRootPrefix)) {
       res.writeHead(403);
       res.end("Forbidden");
       return;
@@ -86,7 +92,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}${EXPERIMENT_REL_URL}`;
 
   return {
     url,
@@ -110,7 +116,161 @@ export async function waitForRender(page: Page): Promise<void> {
 }
 
 /**
- * Switch between the Calculator (`calc`) and Browser (`browser`) tabs.
+ * Wait until the revamped Number Circuits experiment shell and calculator are ready.
+ */
+export async function waitForAppReady(page: Page): Promise<void> {
+  await page.locator("#app.exp-app").waitFor({ state: "visible" });
+  await page.locator("header.exp-hud").waitFor({ state: "visible" });
+  await page.locator("#c-output .kv").waitFor({ state: "visible" });
+  await waitForRender(page);
+}
+
+/**
+ * Read the HUD telemetry / progress status text.
+ */
+export async function readProgress(page: Page): Promise<string> {
+  return ((await page.locator("#b-progress").textContent()) ?? "").trim();
+}
+
+/**
+ * Open the centralized Settings popup if it is currently closed.
+ */
+export async function openSettings(
+  page: Page,
+  paced: boolean,
+  pauseAfterMs = 260,
+): Promise<void> {
+  const popup = page.locator("#settings-popup");
+  if (await popup.isHidden()) {
+    await demoClick(page, page.locator("#btn-settings"), paced, pauseAfterMs);
+    await popup.waitFor({ state: "visible" });
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Close the centralized Settings popup if it is currently open.
+ */
+export async function closeSettings(
+  page: Page,
+  paced: boolean,
+  pauseAfterMs = 220,
+): Promise<void> {
+  const popup = page.locator("#settings-popup");
+  if (await popup.isVisible()) {
+    await demoClick(
+      page,
+      page.locator("#btn-close-settings"),
+      paced,
+      pauseAfterMs,
+    );
+    await popup.waitFor({ state: "hidden" });
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Dock or undock the Settings popup (opens Settings first if needed).
+ */
+export async function setSettingsDock(
+  page: Page,
+  docked: boolean,
+  paced: boolean,
+  pauseAfterMs = 260,
+): Promise<void> {
+  await openSettings(page, paced, 180);
+  const currentDock = await page.locator("#app").getAttribute("data-dock");
+  const isDocked = currentDock === "right" || currentDock === "left";
+  if (isDocked !== docked) {
+    await demoClick(page, page.locator("#btn-dock"), paced, pauseAfterMs);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Switch to a Settings tab (`tab-circuit`, `tab-tools`, `tab-vis`, `tab-about`).
+ */
+export async function selectSettingsTab(
+  page: Page,
+  tabId: string,
+  paced: boolean,
+  pauseAfterMs = 240,
+): Promise<void> {
+  await openSettings(page, paced, 180);
+  const tab = page.locator(`#settings-popup [role="tab"]#${tabId}`);
+  const selected = await tab.getAttribute("aria-selected");
+  if (selected !== "true") {
+    await demoClick(page, tab, paced, pauseAfterMs);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Expand a collapsible `<details class="exp-section">` by its `data-section-id`.
+ */
+export async function expandSection(
+  page: Page,
+  sectionId: string,
+  paced: boolean,
+  pauseAfterMs = 200,
+): Promise<void> {
+  const details = page.locator(
+    `#settings-popup details.exp-section[data-section-id="${sectionId}"]`,
+  );
+  const isOpen = await details.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (!isOpen) {
+    await demoClick(
+      page,
+      details.locator(":scope > summary.exp-section-summary"),
+      paced,
+      pauseAfterMs,
+    );
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Ensure a control matching `selector` is visible and interactable:
+ * if it lives inside `#settings-popup`, opens Settings, selects its owning tab,
+ * expands any collapsed ancestor `<details class="exp-section">`, and scrolls it into view.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  selector: string,
+  paced: boolean,
+): Promise<void> {
+  const loc = page.locator(selector).first();
+  const info = await loc.evaluate((el) => {
+    const popup = el.closest("#settings-popup");
+    if (!popup) return { inPopup: false, tabId: null as string | null, sections: [] as string[] };
+    const panel = el.closest<HTMLElement>('[role="tabpanel"]');
+    const tabId = panel?.getAttribute("aria-labelledby") ?? null;
+    const sections: string[] = [];
+    let cur: Element | null = el.closest("details.exp-section");
+    while (cur) {
+      const sid = cur.getAttribute("data-section-id");
+      if (sid && !(cur as HTMLDetailsElement).open) {
+        sections.unshift(sid);
+      }
+      cur = cur.parentElement?.closest("details.exp-section") ?? null;
+    }
+    return { inPopup: true, tabId, sections };
+  });
+
+  if (info.inPopup) {
+    await openSettings(page, paced, 180);
+    if (info.tabId) {
+      await selectSettingsTab(page, info.tabId, paced, 200);
+    }
+    for (const sid of info.sections) {
+      await expandSection(page, sid, paced, 180);
+    }
+  }
+  await loc.scrollIntoViewIfNeeded();
+}
+
+/**
+ * Switch between the Calculator (`calc`) and Browser (`browser`) views via the HUD.
  */
 export async function goToTab(
   page: Page,
@@ -118,7 +278,7 @@ export async function goToTab(
   paced: boolean,
   pauseAfterMs = 350,
 ): Promise<void> {
-  const btn = page.locator(`nav button.tab[data-tab="${tab}"]`);
+  const btn = page.locator(`header.exp-hud button.tab[data-tab="${tab}"]`);
   await demoClick(page, btn, paced, pauseAfterMs);
   await waitForRender(page);
 }
@@ -133,6 +293,7 @@ export async function demoSetCheckbox(
   paced: boolean,
   pauseAfterMs = 250,
 ): Promise<void> {
+  await ensureControlVisible(page, selector, paced);
   const input = page.locator(selector);
   const current = await input.isChecked();
   if (current !== checked) {
@@ -151,6 +312,7 @@ export async function demoReplaceInput(
   paced: boolean,
   pauseAfterMs = 350,
 ): Promise<void> {
+  await ensureControlVisible(page, selector, paced);
   const input = page.locator(selector);
   if (paced) {
     await demoClick(page, input, paced, 150);
@@ -181,6 +343,7 @@ export async function demoSweepSlider(
   options: { steps?: number; durationMs?: number; pauseAfterMs?: number } = {},
 ): Promise<void> {
   const { steps = 20, durationMs = 700, pauseAfterMs = 250 } = options;
+  await ensureControlVisible(page, selector, paced);
   const slider = page.locator(selector);
   await slider.scrollIntoViewIfNeeded();
 

@@ -1,16 +1,22 @@
 import { test, expect } from "@playwright/test";
 import {
+  closeSettings,
   demoClick,
   demoReplaceInput,
   demoSelect,
   demoSetCheckbox,
   demoSweepSlider,
+  ensureControlVisible,
   goToTab,
   installDemoCursor,
+  openSettings,
   runBrowserSearch,
+  selectSettingsTab,
+  setSettingsDock,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -74,16 +80,20 @@ test("Episode 4: Exhaustive tree mode, extra-op landscape, and live CSS hue them
   });
 
   await page.goto(appUrl);
+  await waitForAppReady(page);
   await goToTab(page, "browser", paced, 300);
   await expect(page.locator("#browser")).toHaveClass(/active/);
 
   await narrator.say(page, NARRATION.intro);
 
   await narrator.speakDuring(page, NARRATION.treeMode, async () => {
-    await demoReplaceInput(page, "#b-N", "30", paced, 200);
-    await demoReplaceInput(page, "#b-K", "7", paced, 200);
-    await demoSelect(page, page.locator("#b-mode"), "tree", paced, 250);
-    await demoSetCheckbox(page, "#b-minimal", false, paced, 250);
+    await openSettings(page, paced, 200);
+    await demoReplaceInput(page, "#b-N", "30", paced, 180);
+    await demoReplaceInput(page, "#b-K", "7", paced, 180);
+    await ensureControlVisible(page, "#b-mode", paced);
+    await demoSelect(page, page.locator("#b-mode"), "tree", paced, 220);
+    await demoSetCheckbox(page, "#b-minimal", false, paced, 220);
+    await closeSettings(page, paced, 200);
     await runBrowserSearch(page, paced, 350);
     await expect(page.locator("#b-table tbody tr").first()).toBeVisible();
   });
@@ -97,18 +107,23 @@ test("Episode 4: Exhaustive tree mode, extra-op landscape, and live CSS hue them
   await demo.capture(page, "tree-mode-spectrum", "Exhaustive tree mode (N=30, K=7) with non-minimal cost spectrum for n = 12.");
 
   await narrator.speakDuring(page, NARRATION.extraOpsLandscape, async () => {
-    await demoSetCheckbox(page, "#op-pow", true, paced, 200);
-    await demoSetCheckbox(page, "#op-fact", true, paced, 200);
-    await demoSelect(page, page.locator("#b-mode"), "value", paced, 200);
-    await demoSetCheckbox(page, "#b-minimal", true, paced, 200);
-    await demoReplaceInput(page, "#b-N", "200", paced, 200);
-    await demoReplaceInput(page, "#b-K", "", paced, 200);
+    await openSettings(page, paced, 200);
+    await demoSetCheckbox(page, "#op-pow", true, paced, 180);
+    await demoSetCheckbox(page, "#op-fact", true, paced, 180);
+    await ensureControlVisible(page, "#b-mode", paced);
+    await demoSelect(page, page.locator("#b-mode"), "value", paced, 180);
+    await demoSetCheckbox(page, "#b-minimal", true, paced, 180);
+    await demoReplaceInput(page, "#b-N", "200", paced, 180);
+    await demoReplaceInput(page, "#b-K", "", paced, 180);
+    await closeSettings(page, paced, 200);
     await runBrowserSearch(page, paced, 400);
     await expect(page.locator("#b-records")).toContainText("Records");
   });
   await demo.capture(page, "extra-ops-chart", "Cost vs. n chart with ^ and ! enabled drops below the classic 3·log₃ n curve.");
 
   await narrator.speakDuring(page, NARRATION.hueSweep, async () => {
+    await setSettingsDock(page, true, paced, 220);
+    await selectSettingsTab(page, "tab-vis", paced, 220);
     await demoSweepSlider(page, "#hue", 155, paced, { steps: 18, durationMs: 750, pauseAfterMs: 350 });
     await demoSweepSlider(page, "#hue", 35, paced, { steps: 18, durationMs: 750, pauseAfterMs: 350 });
     await page.locator("#b-chart").scrollIntoViewIfNeeded();
