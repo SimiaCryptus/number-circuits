@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-reverse-lookup-and-operations",
+  "title": "Episode 2 — Reverse Lookup & Extra Operations",
+  "projectName": "number-circuits",
+  "generatedAt": "2026-12-26T19:32:38.005Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 75.28,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 2: Reverse integer lookup, exponents, and factorials",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Instead of guessing expressions by hand, the calculator can also work in reverse: give it any integer and it enumerates every minimal circuit."
+        },
+        {
+          "kind": "narration",
+          "text": "Let's switch to Integer mode and look up twelve. We get its minimal cost of seven, every distinct minimal circuit, and a tree diagram."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Reverse lookup for n = 12 showing C(12) = 7 and all minimal recipes.",
+          "imageRelPath": "screenshots/01-reverse-12.webp",
+          "alt": "Reverse lookup for n = 12 showing C(12) = 7 and all minimal recipes.",
+          "config": {
+            "label": "Reverse lookup for n = 12 showing C(12) = 7 and all minimal recipes.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#cmode=int&expr=12",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmode=int&expr=12",
+            "paramsDiff": {
+              "calcMode": "int",
+              "calcInput": "12"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcMode": "int",
+                "calcInput": "12"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now let's try forty-seven, a prime number. Because it cannot factor directly, every minimal circuit must step through addition, pushing its cost to twelve."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Prime n = 47 requires addition steps, raising C(47) to 12.",
+          "imageRelPath": "screenshots/02-reverse-47-prime.webp",
+          "alt": "Prime n = 47 requires addition steps, raising C(47) to 12.",
+          "config": {
+            "label": "Prime n = 47 requires addition steps, raising C(47) to 12.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#cmode=int&expr=47",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmode=int&expr=47",
+            "paramsDiff": {
+              "calcMode": "int",
+              "calcInput": "47"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcMode": "int",
+                "calcInput": "47"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "What if we bend the rules and allow exponentiation? Watch what happens when we look up sixty-four with powers enabled: its cost drops from twelve down to seven."
+        },
+        {
+          "kind": "screenshot",
+          "text": "With exponentiation enabled, 64 drops to cost 7.",
+          "imageRelPath": "screenshots/03-pow-64.webp",
+          "alt": "With exponentiation enabled, 64 drops to cost 7.",
+          "config": {
+            "label": "With exponentiation enabled, 64 drops to cost 7.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#cmode=int&expr=64&pow=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmode=int&expr=64&pow=1",
+            "paramsDiff": {
+              "calcMode": "int",
+              "calcInput": "64",
+              "opPow": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcMode": "int",
+                "calcInput": "64",
+                "opPow": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now let's enable factorial as well and look up seven hundred twenty. Six factorial is three factorial, factorial—so seven hundred twenty costs just three ones!"
+        },
+        {
+          "kind": "screenshot",
+          "text": "With factorial enabled, 720 = ((1+1+1)!)! has minimal cost 3.",
+          "imageRelPath": "screenshots/04-fact-720.webp",
+          "alt": "With factorial enabled, 720 = ((1+1+1)!)! has minimal cost 3.",
+          "config": {
+            "label": "With factorial enabled, 720 = ((1+1+1)!)! has minimal cost 3.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#cmode=int&expr=720&pow=1&fact=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmode=int&expr=720&pow=1&fact=1",
+            "paramsDiff": {
+              "calcMode": "int",
+              "calcInput": "720",
+              "opPow": true,
+              "opFact": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcMode": "int",
+                "calcInput": "720",
+                "opPow": true,
+                "opFact": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switching back to Expression mode, we can enter three factorial, factorial directly and inspect its sleek vertical circuit tree."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Expression tree for ((1+1+1)!)! = 720 at cost 3.",
+          "imageRelPath": "screenshots/05-expr-720-tree.webp",
+          "alt": "Expression tree for ((1+1+1)!)! = 720 at cost 3.",
+          "config": {
+            "label": "Expression tree for ((1+1+1)!)! = 720 at cost 3.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#expr=%28%281%2B1%2B1%29%21%29%21&pow=1&fact=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#expr=%28%281%2B1%2B1%29%21%29%21&pow=1&fact=1",
+            "paramsDiff": {
+              "calcInput": "((1+1+1)!)!",
+              "opPow": true,
+              "opFact": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcInput": "((1+1+1)!)!",
+                "opPow": true,
+                "opFact": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Next, we open the Browser tab to map out the entire integer complexity landscape at once."
+        }
+      ],
+      "durationMs": 6573
+    }
+  ]
+}

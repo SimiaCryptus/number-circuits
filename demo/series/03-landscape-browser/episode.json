@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-landscape-browser",
+  "title": "Episode 3 — Exploring the Integer Landscape",
+  "projectName": "number-circuits",
+  "generatedAt": "2026-12-26T19:32:47.221Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 83.24,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 3: Browser search, Cost vs. n chart, row details, and sorting",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "The Browser tab computes the entire integer complexity landscape in a background Web Worker while keeping the interface responsive."
+        },
+        {
+          "kind": "narration",
+          "text": "Let's set N to three hundred and press Run. As each cost level finishes, the table, scatter plot, and records card stream in live."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Browser search completed for N = 300 with Cost vs. n chart and records.",
+          "imageRelPath": "screenshots/01-browser-landscape-300.webp",
+          "alt": "Browser search completed for N = 300 with Cost vs. n chart and records.",
+          "config": {
+            "label": "Browser search completed for N = 300 with Cost vs. n chart and records.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&N=300",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&N=300",
+            "paramsDiff": {
+              "view": "browser",
+              "bN": 300
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "bN": 300
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "On the right, every dot plots C of n between the theoretical lower bound three log base three of n and the upper bound three log base two of n. Below it, the Records card tracks the smallest and largest number at each cost."
+        },
+        {
+          "kind": "narration",
+          "text": "Clicking any row—like twenty-four—opens its detail panel with top-level operators, its cost spectrum, every minimal canonical tree, and a visual circuit diagram."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Detail card for n = 24 showing minimal trees and circuit diagram.",
+          "imageRelPath": "screenshots/02-row-detail-24.webp",
+          "alt": "Detail card for n = 24 showing minimal trees and circuit diagram.",
+          "config": {
+            "label": "Detail card for n = 24 showing minimal trees and circuit diagram.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&N=300",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&N=300",
+            "paramsDiff": {
+              "view": "browser",
+              "bN": 300
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "bN": 300
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "We can sort the table by number of representations. Clicking the header twice puts the richest numbers at the top—like integers with dozens of distinct minimal circuits."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Table sorted descending by #reps with the top entry inspected.",
+          "imageRelPath": "screenshots/03-sorted-by-reps.webp",
+          "alt": "Table sorted descending by #reps with the top entry inspected.",
+          "config": {
+            "label": "Table sorted descending by #reps with the top entry inspected.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&N=300",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&N=300",
+            "paramsDiff": {
+              "view": "browser",
+              "bN": 300
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "bN": 300
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Use the pager buttons to browse further down the list, or click Export JSON and Export CSV to save the full table for offline analysis."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Second page of results with JSON and CSV export controls.",
+          "imageRelPath": "screenshots/04-paged-table.webp",
+          "alt": "Second page of results with JSON and CSV export controls.",
+          "config": {
+            "label": "Second page of results with JSON and CSV export controls.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&N=300",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&N=300",
+            "paramsDiff": {
+              "view": "browser",
+              "bN": 300
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "bN": 300
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "In our final episode, we switch to exhaustive tree mode, compare extra operations across the landscape, and customize the live CSS theme."
+        }
+      ],
+      "durationMs": 8894
+    }
+  ]
+}

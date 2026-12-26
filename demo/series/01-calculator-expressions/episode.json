@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-calculator-expressions",
+  "title": "Episode 1 — Building Numbers from Ones",
+  "projectName": "number-circuits",
+  "generatedAt": "2026-12-26T19:32:31.166Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 78.16,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 1: Calculator expressions, minimal cost, and circuit trees",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to Number Circuits, an interactive lab for integer complexity. Every whole number must be built from nothing but the digit one, addition, and multiplication."
+        },
+        {
+          "kind": "narration",
+          "text": "Here is six built as two times three. It uses only five ones, which the calculator confirms is minimal, alongside its canonical form and circuit tree."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default expression (1+1)*(1+1+1) = 6 at minimal cost 5.",
+          "imageRelPath": "screenshots/01-default-six.webp",
+          "alt": "Default expression (1+1)*(1+1+1) = 6 at minimal cost 5.",
+          "config": {
+            "label": "Default expression (1+1)*(1+1+1) = 6 at minimal cost 5.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Clicking the seven chip adds seven ones in a row. The calculator immediately flags it as non-minimal and shows a cheaper six-one recipe."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Seven built by pure addition is flagged as non-minimal.",
+          "imageRelPath": "screenshots/02-seven-non-minimal.webp",
+          "alt": "Seven built by pure addition is flagged as non-minimal.",
+          "config": {
+            "label": "Seven built by pure addition is flagged as non-minimal.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#expr=1%2B1%2B1%2B1%2B1%2B1%2B1",
+            "autoplayUrl": "../../../index.html?autoplay=1#expr=1%2B1%2B1%2B1%2B1%2B1%2B1",
+            "paramsDiff": {
+              "calcInput": "1+1+1+1+1+1+1"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcInput": "1+1+1+1+1+1+1"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Multiplying threes is the fastest way to grow. Three times three times three reaches twenty-seven using only nine ones, right on the theoretical lower bound."
+        },
+        {
+          "kind": "screenshot",
+          "text": "27 = 3×3×3 achieves minimal cost 9 by multiplying threes.",
+          "imageRelPath": "screenshots/03-twenty-seven-threes.webp",
+          "alt": "27 = 3×3×3 achieves minimal cost 9 by multiplying threes.",
+          "config": {
+            "label": "27 = 3×3×3 achieves minimal cost 9 by multiplying threes.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#expr=%281%2B1%2B1%29*%281%2B1%2B1%29*%281%2B1%2B1%29",
+            "autoplayUrl": "../../../index.html?autoplay=1#expr=%281%2B1%2B1%29*%281%2B1%2B1%29*%281%2B1%2B1%29",
+            "paramsDiff": {
+              "calcInput": "(1+1+1)*(1+1+1)*(1+1+1)"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcInput": "(1+1+1)*(1+1+1)*(1+1+1)"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Gluing digits together is forbidden. Typing eleven triggers a live syntax diagnostic highlighting the exact character where the expression breaks."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live parser error highlighting forbidden digit concatenation.",
+          "imageRelPath": "screenshots/04-parse-error-eleven.webp",
+          "alt": "Live parser error highlighting forbidden digit concatenation.",
+          "config": {
+            "label": "Live parser error highlighting forbidden digit concatenation.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#expr=11",
+            "autoplayUrl": "../../../index.html?autoplay=1#expr=11",
+            "paramsDiff": {
+              "calcInput": "11"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcInput": "11"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Let's type a custom circuit for twelve: three times four. That costs seven ones—actually cheaper than eleven, which costs eight."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Custom circuit (1+1+1)*(1+1+1+1) = 12 at minimal cost 7.",
+          "imageRelPath": "screenshots/05-custom-twelve.webp",
+          "alt": "Custom circuit (1+1+1)*(1+1+1+1) = 12 at minimal cost 7.",
+          "config": {
+            "label": "Custom circuit (1+1+1)*(1+1+1+1) = 12 at minimal cost 7.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#expr=%281%2B1%2B1%29*%281%2B1%2B1%2B1%29",
+            "autoplayUrl": "../../../index.html?autoplay=1#expr=%281%2B1%2B1%29*%281%2B1%2B1%2B1%29",
+            "paramsDiff": {
+              "calcInput": "(1+1+1)*(1+1+1+1)"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "calcInput": "(1+1+1)*(1+1+1+1)"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "In the next episode, we flip the calculator around to search minimal circuits for any integer and unlock extra operations."
+        }
+      ],
+      "durationMs": 4120
+    }
+  ]
+}

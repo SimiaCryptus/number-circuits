@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-advanced-search-and-theming",
+  "title": "Episode 4 — Exhaustive Search, Extra Ops & Live Theming",
+  "projectName": "number-circuits",
+  "generatedAt": "2026-12-26T19:32:58.199Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 82.72,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 4: Exhaustive tree mode, extra-op landscape, and live CSS hue theming",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Beyond minimal costs, the Browser supports exhaustive tree enumeration, alternative operation sets, and live CSS custom-property theming."
+        },
+        {
+          "kind": "narration",
+          "text": "Let's switch Mode to tree, uncheck minimal only, and search up to N equals thirty with cost cap K equals seven."
+        },
+        {
+          "kind": "narration",
+          "text": "Clicking twelve now reveals its full cost spectrum across both minimal and non-minimal costs, showing how rapidly the number of distinct circuits grows."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Exhaustive tree mode (N=30, K=7) with non-minimal cost spectrum for n = 12.",
+          "imageRelPath": "screenshots/01-tree-mode-spectrum.webp",
+          "alt": "Exhaustive tree mode (N=30, K=7) with non-minimal cost spectrum for n = 12.",
+          "config": {
+            "label": "Exhaustive tree mode (N=30, K=7) with non-minimal cost spectrum for n = 12.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&N=30&K=7&bmode=tree&min=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&N=30&K=7&bmode=tree&min=0",
+            "paramsDiff": {
+              "view": "browser",
+              "bN": 30,
+              "bK": "7",
+              "bMode": "tree",
+              "bMinimal": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "bN": 30,
+                "bK": "7",
+                "bMode": "tree",
+                "bMinimal": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now let's return to minimal value mode, enable both exponentiation and factorial, and search up to two hundred. Notice how the scatter plot plunges far below the classic three log base three curve."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cost vs. n chart with ^ and ! enabled drops below the classic 3·log₃ n curve.",
+          "imageRelPath": "screenshots/02-extra-ops-chart.webp",
+          "alt": "Cost vs. n chart with ^ and ! enabled drops below the classic 3·log₃ n curve.",
+          "config": {
+            "label": "Cost vs. n chart with ^ and ! enabled drops below the classic 3·log₃ n curve.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&pow=1&fact=1&N=200",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&pow=1&fact=1&N=200",
+            "paramsDiff": {
+              "view": "browser",
+              "opPow": true,
+              "opFact": true,
+              "bN": 200
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "opPow": true,
+                "opFact": true,
+                "bN": 200
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Finally, every visual element on the page—including the live canvas chart—is driven by a single CSS custom property, dash-dash hue. Sweeping the theme slider recolors the entire app in real time."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Recolored UI and canvas chart after sweeping the --hue theme slider.",
+          "imageRelPath": "screenshots/03-live-hue-theme.webp",
+          "alt": "Recolored UI and canvas chart after sweeping the --hue theme slider.",
+          "config": {
+            "label": "Recolored UI and canvas chart after sweeping the --hue theme slider.",
+            "experimentSlug": "number-circuits",
+            "url": "../../../index.html#view=browser&pow=1&fact=1&N=200&hue=35",
+            "autoplayUrl": "../../../index.html?autoplay=1#view=browser&pow=1&fact=1&N=200&hue=35",
+            "paramsDiff": {
+              "view": "browser",
+              "opPow": true,
+              "opFact": true,
+              "bN": 200,
+              "hue": 35
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "number-circuits",
+              "v": 1,
+              "params": {
+                "view": "browser",
+                "opPow": true,
+                "opFact": true,
+                "bN": 200,
+                "hue": 35
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "That wraps up our tour of Number Circuits. Explore the source, try your own expressions, and discover how simple rules create rich arithmetic structure."
+        }
+      ],
+      "durationMs": 10637
+    }
+  ]
+}
