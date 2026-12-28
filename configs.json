@@ -1,0 +1,180 @@
+{
+  "$schema": "cognotik-math-configs/v1",
+  "experiment": "number-circuits",
+  "configs": [
+    {
+      "id": "classical-sandwich-n1000",
+      "title": "Classical Mahler–Popken Sandwich (N = 1000)",
+      "description": "Under {+, ×}, every integer n ∈ [1, 1000] obeys 3 log₃(n) ≤ C(n) ≤ 3 log₂(n) with 0 violations, mean cost 18.274, and hardest integer n = 719 at cost 23.",
+      "tags": [
+        "classical-mahler-popken",
+        "P1"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 1000
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 1000,
+        "uniqueValuesReached": 1000,
+        "meanCost": 18.274,
+        "maxCost": 23,
+        "maxCostN": 719,
+        "belowClassicalBound": 0,
+        "C64": 12,
+        "C720": 19
+      }
+    },
+    {
+      "id": "powers-enabled-n1000",
+      "title": "Exponentiation Collapse ({+, ×, ^}, N = 1000)",
+      "description": "Enabling right-associative exponentiation drops mean complexity from 18.274 to 13.588, pulls 910 of 1000 integers below 3 log₃(n), and shrinks C(64) from 12 to 7.",
+      "tags": [
+        "super-exponential-collapse",
+        "P2"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 1000,
+        "opPow": true
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 1000,
+        "uniqueValuesReached": 1000,
+        "meanCost": 13.588,
+        "maxCost": 19,
+        "maxCostN": 863,
+        "belowClassicalBound": 910,
+        "C64": 7,
+        "C720": 14
+      }
+    },
+    {
+      "id": "factorial-collapse-n1000",
+      "title": "Zero-Cost Factorial Valleys ({+, ×, !}, N = 1000)",
+      "description": "Postfix factorial carves deep valleys into the landscape: 720 = (1+1+1)!! plunges from cost 19 to cost 3, and 973 integers drop below the classical lower bound.",
+      "tags": [
+        "factorial-collapse",
+        "P3"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 1000,
+        "opFact": true
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 1000,
+        "uniqueValuesReached": 1000,
+        "meanCost": 12.462,
+        "maxCost": 17,
+        "maxCostN": 467,
+        "belowClassicalBound": 973,
+        "C64": 10,
+        "C720": 3
+      }
+    },
+    {
+      "id": "super-ops-pow-fact-n1000",
+      "title": "Combined Super-Operators ({+, ×, ^, !}, N = 1000)",
+      "description": "Combining ^ and ! drops C(64) all the way to 5 via 2^(3!) while pushing 991 of 1000 integers beneath 3 log₃(n) and capping worst-case cost at 16 (n = 565).",
+      "tags": [
+        "super-exponential-collapse",
+        "P4"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 1000,
+        "opPow": true,
+        "opFact": true
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 1000,
+        "uniqueValuesReached": 1000,
+        "meanCost": 11.279,
+        "maxCost": 16,
+        "maxCostN": 565,
+        "belowClassicalBound": 991,
+        "C64": 5,
+        "C720": 3
+      }
+    },
+    {
+      "id": "exhaustive-tree-spectrum-n30-k8",
+      "title": "Exhaustive Non-Minimal Tree Spectrum (N = 30, K = 8)",
+      "description": "Disabling Minimal-only pruning in tree mode retains all dominated canonical expression trees up to cost K = 8, revealing each integer's full cost spectrum.",
+      "tags": [
+        "exhaustive-tree-spectrum",
+        "P5"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 30,
+        "bK": "8",
+        "bMode": "tree",
+        "bMinimal": false
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 30,
+        "K": 8,
+        "uniqueValuesReached": 17,
+        "meanCost": 5.8824,
+        "maxCost": 8,
+        "maxCostN": 11,
+        "belowClassicalBound": 0
+      }
+    },
+    {
+      "id": "budget-frontier-n1000-k10",
+      "title": "Fixed Brick Budget Frontier (K = 10)",
+      "description": "Capping the brick budget at K = 10 exposes the exact sparse frontier of 30 reachable integers (up to 36 = 4 × 3²) while leaving unreachable gaps like 23 and 29.",
+      "tags": [
+        "budget-frontier-edge-case",
+        "P6"
+      ],
+      "params": {
+        "view": "browser",
+        "bN": 1000,
+        "bK": "10"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "N": 1000,
+        "K": 10,
+        "uniqueValuesReached": 30,
+        "meanCost": 7.4667,
+        "maxCost": 10,
+        "maxCostN": 22,
+        "belowClassicalBound": 0
+      }
+    }
+  ]
+}
