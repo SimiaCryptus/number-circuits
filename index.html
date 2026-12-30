@@ -44,15 +44,126 @@
   </head>
   <body>
     <div class="exp-app" id="app" data-dock="float" data-experiment="number-circuits">
-      <!-- 1. Full-viewport interactive stage -->
+      <!-- 1. Full-viewport interactive scatter plot stage -->
       <main class="exp-stage nc-stage" id="stage">
-        <div class="nc-workspace">
-          <!-- Calculator view -->
-          <section id="calc" class="panel active" aria-label="Circuit calculator">
+        <div class="nc-chart-stage" id="b-chart-wrap">
+          <canvas
+            class="exp-canvas nc-chart"
+            id="b-chart"
+            aria-label="Interactive scatter plot of circuit complexity C(v) versus value"
+          ></canvas>
+          <div class="nc-chart-tip" id="b-chart-tip" hidden role="tooltip"></div>
+        </div>
+
+        <!-- Floating bottom-right domain & zoom controls -->
+        <div class="nc-stage-controls" role="toolbar" aria-label="Domain and zoom controls">
+          <div class="nc-domain-group" role="group" aria-label="Number domain">
+            <button class="nc-domain-btn active" type="button" data-domain="int" aria-pressed="true" title="Positive integers (+, ×)">
+              ℤ⁺
+            </button>
+            <button class="nc-domain-btn" type="button" data-domain="rat" aria-pressed="false" title="Positive rationals (+, ×, ÷)">
+              ℚ⁺
+            </button>
+            <button class="nc-domain-btn" type="button" data-domain="quad" aria-pressed="false" title="Positive quadratics (+, ×, ÷, √)">
+              ℚ(√d)⁺
+            </button>
+          </div>
+          <span class="nc-stage-sep" aria-hidden="true"></span>
+          <div class="nc-chart-tools">
+            <span class="nc-zoom-badge" id="b-zoom-label" hidden></span>
+            <button class="nc-chart-btn" id="b-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">
+              −
+            </button>
+            <button class="nc-chart-btn" id="b-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">
+              +
+            </button>
+            <button class="nc-chart-btn" id="b-zoom-reset" type="button" title="Reset pan and zoom" aria-label="Reset zoom">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Panel: Number Listing -->
+        <section
+          class="nc-float nc-float-table"
+          data-panel="table"
+          id="panel-table"
+          aria-label="Number listing"
+        >
+          <div class="nc-float-head">
+            <span class="nc-float-title">▦ Numbers</span>
+            <div class="nc-float-actions">
+              <button class="nc-float-btn" type="button" data-panel-collapse title="Collapse panel" aria-expanded="true">▾</button>
+              <button class="nc-float-btn" type="button" data-panel-close title="Hide panel" aria-label="Hide Numbers">✕</button>
+            </div>
+          </div>
+          <div class="nc-float-body nc-float-body-table">
+            <div class="nc-table-scroll">
+              <table id="b-table">
+                <thead>
+                  <tr>
+                    <th data-key="n">n</th>
+                    <th data-key="cost">C(n)</th>
+                    <th title="Top-level operators across all minimal circuits">ops</th>
+                    <th data-key="count" title="value mode: binary trees modulo commutativity">
+                      #reps
+                    </th>
+                    <th>example</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="nc-row nc-pager">
+              <button class="exp-btn" id="b-prev" type="button" aria-label="Previous page">◀</button>
+              <span id="b-page"></span>
+              <button class="exp-btn" id="b-next" type="button" aria-label="Next page">▶</button>
+            </div>
+          </div>
+          <div class="nc-float-resize" aria-hidden="true"></div>
+        </section>
+
+        <!-- Floating Panel: Details & Circuit Tree -->
+        <section
+          class="nc-float nc-float-detail"
+          data-panel="detail"
+          id="panel-detail"
+          hidden
+          aria-label="Selected number details"
+        >
+          <div class="nc-float-head">
+            <span class="nc-float-title">◈ Details</span>
+            <div class="nc-float-actions">
+              <button class="nc-float-btn" type="button" data-panel-collapse title="Collapse panel" aria-expanded="true">▾</button>
+              <button class="nc-float-btn" type="button" data-panel-close title="Hide panel" aria-label="Hide Details">✕</button>
+            </div>
+          </div>
+          <div class="nc-float-body">
+            <div id="b-detail"><p class="exp-note">Click any point on the plot or row in Numbers to inspect its circuit tree.</p></div>
+          </div>
+          <div class="nc-float-resize" aria-hidden="true"></div>
+        </section>
+
+        <!-- Floating Panel: Calculator -->
+        <section
+          class="nc-float nc-float-calc"
+          data-panel="calc"
+          id="panel-calc"
+          hidden
+          aria-label="Circuit calculator"
+        >
+          <div class="nc-float-head">
+            <span class="nc-float-title">1+1 Calculator</span>
+            <div class="nc-float-actions">
+              <button class="nc-float-btn" type="button" data-panel-collapse title="Collapse panel" aria-expanded="true">▾</button>
+              <button class="nc-float-btn" type="button" data-panel-close title="Hide panel" aria-label="Hide Calculator">✕</button>
+            </div>
+          </div>
+          <div class="nc-float-body" id="calc">
             <div class="nc-calc-bar">
               <select class="exp-select" id="c-mode" aria-label="Calculator input mode">
                 <option value="expr">Expression</option>
-                <option value="int">Integer → minimal reps</option>
+                <option value="int">Number → minimal reps</option>
               </select>
               <input
                 id="c-input"
@@ -60,77 +171,49 @@
                 value="(1+1)*(1+1+1)"
                 spellcheck="false"
                 autocomplete="off"
-                aria-label="Expression or positive integer"
+                aria-label="Expression or positive number (integer, rational, or quadratic)"
               />
             </div>
 
             <div class="nc-row nc-examples">
               <span>Try:</span>
               <button class="chip" type="button" data-example="(1+1)*(1+1+1)">6</button>
-              <button class="chip" type="button" data-example="1+1+1+1+1+1+1">7 the long way</button>
+              <button class="chip" type="button" data-example="1+1+1+1+1+1+1">7</button>
               <button class="chip" type="button" data-example="(1+1+1)*(1+1+1)*(1+1+1)">27</button>
-              <button class="chip" type="button" data-example="(1+(1+1)*(1+1+1))*(1+1)">14</button>
-              <button class="chip" type="button" data-example="11">11 (oops)</button>
+              <button class="chip" type="button" data-example="(1+1+1)/(1+1)" data-ops="div">3/2</button>
+              <button class="chip" type="button" data-example="√(1+1)" data-ops="sqrt">√2</button>
+              <button class="chip" type="button" data-example="1/(1+√(1+1))" data-ops="div,sqrt">√2 − 1</button>
+              <button class="chip" type="button" data-example="(1+√(1+(1+1)*(1+1)))/(1+1)" data-ops="div,sqrt">φ</button>
             </div>
 
             <div id="c-output"></div>
-          </section>
+          </div>
+          <div class="nc-float-resize" aria-hidden="true"></div>
+        </section>
 
-          <!-- Browser view -->
-          <section id="browser" class="panel" aria-label="Integer complexity browser">
-            <div class="nc-grid">
-              <div class="nc-stack">
-                <div class="nc-card nc-table-card">
-                  <div class="nc-table-scroll">
-                    <table id="b-table">
-                      <thead>
-                        <tr>
-                          <th data-key="n">n</th>
-                          <th data-key="cost">C(n)</th>
-                          <th data-key="count" title="value mode: binary trees modulo commutativity">
-                            #reps
-                          </th>
-                          <th>example</th>
-                        </tr>
-                      </thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                  <div class="nc-row nc-pager">
-                    <button class="exp-btn" id="b-prev" type="button" aria-label="Previous page">
-                      ◀
-                    </button>
-                    <span id="b-page"></span>
-                    <button class="exp-btn" id="b-next" type="button" aria-label="Next page">
-                      ▶
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="nc-stack">
-                <div class="nc-card nc-chart-card">
-                  <h2 class="nc-card-title">Cost vs. n</h2>
-                  <div class="nc-chart-wrap" id="b-chart-wrap">
-                    <canvas
-                      class="nc-chart"
-                      id="b-chart"
-                      width="520"
-                      height="280"
-                      aria-label="Scatter plot of integer complexity C(n) versus n"
-                    ></canvas>
-                  </div>
-                </div>
-                <div id="b-detail" class="nc-card"></div>
-                <div id="b-records" class="nc-card"></div>
-              </div>
+        <!-- Floating Panel: Records -->
+        <section
+          class="nc-float nc-float-records"
+          data-panel="records"
+          id="panel-records"
+          hidden
+          aria-label="Complexity records"
+        >
+          <div class="nc-float-head">
+            <span class="nc-float-title">★ Records</span>
+            <div class="nc-float-actions">
+              <button class="nc-float-btn" type="button" data-panel-collapse title="Collapse panel" aria-expanded="true">▾</button>
+              <button class="nc-float-btn" type="button" data-panel-close title="Hide panel" aria-label="Hide Records">✕</button>
             </div>
-          </section>
-        </div>
+          </div>
+          <div class="nc-float-body">
+            <div id="b-records"></div>
+          </div>
+          <div class="nc-float-resize" aria-hidden="true"></div>
+        </section>
 
         <div class="exp-stage-hint exp-hide-mobile">
-          Type 1s, +, * or click a row to inspect its circuit tree · <kbd class="exp-kbd">S</kbd>
-          settings
+          Scroll to zoom · Drag to pan · Hover point for tree · Click to inspect · <kbd class="exp-kbd">S</kbd> settings
         </div>
       </main>
 
@@ -143,19 +226,39 @@
           <span class="exp-hud-title">Number Circuits</span>
           <button
             class="exp-hud-btn tab active"
-            data-tab="calc"
+            data-panel-toggle="table"
             type="button"
-            aria-label="Calculator view"
+            aria-pressed="true"
+            aria-label="Toggle Numbers panel"
           >
-            1+1 <span class="exp-hide-mobile">Calculator</span>
+            ▦ <span class="exp-hide-mobile">Numbers</span>
           </button>
           <button
             class="exp-hud-btn tab"
-            data-tab="browser"
+            data-panel-toggle="detail"
             type="button"
-            aria-label="Browser view"
+            aria-pressed="false"
+            aria-label="Toggle Details panel"
           >
-            ▦ <span class="exp-hide-mobile">Browser</span>
+            ◈ <span class="exp-hide-mobile">Details</span>
+          </button>
+          <button
+            class="exp-hud-btn tab"
+            data-panel-toggle="calc"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle Calculator panel"
+          >
+            1+1 <span class="exp-hide-mobile">Calc</span>
+          </button>
+          <button
+            class="exp-hud-btn tab"
+            data-panel-toggle="records"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle Records panel"
+          >
+            ★ <span class="exp-hide-mobile">Records</span>
           </button>
           <button
             class="exp-hud-btn exp-btn-primary"
@@ -304,6 +407,24 @@
                 <label class="exp-field exp-toggle">
                   <span
                     class="exp-field-label"
+                    data-tip="Allow division (a/b) to construct positive rationals ℚ⁺."
+                  >
+                    / Division (ℚ⁺)
+                  </span>
+                  <input id="op-div" type="checkbox" />
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Allow square roots (√x or sqrt(x)) to construct real quadratic irrationals ℚ(√d)⁺."
+                  >
+                    √ Square root (ℚ(√d)⁺)
+                  </span>
+                  <input id="op-sqrt" type="checkbox" />
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
                     data-tip="Allow exponentiation (a^b) in expressions and landscape search."
                   >
                     ^ Exponent
@@ -325,14 +446,18 @@
             <details class="exp-section" data-section-id="search" open>
               <summary class="exp-section-summary">Landscape Search</summary>
               <div class="exp-section-body">
+                <p class="exp-note">
+                  All bounds are optional — leave any field blank to run unbounded (cost K defaults
+                  automatically per domain when left blank).
+                </p>
                 <label class="exp-field">
                   <span
                     class="exp-field-label"
-                    data-tip="Maximum integer N to explore in the Browser landscape."
+                    data-tip="Optional maximum numeric value N. Leave blank for unbounded N (bounded by K)."
                   >
-                    Max integer N
+                    Max value N
                   </span>
-                  <input class="exp-input" id="b-N" type="number" value="1000" min="1" />
+                  <input class="exp-input" id="b-N" type="number" placeholder="unbounded" min="1" />
                 </label>
                 <label class="exp-field">
                   <span
@@ -342,6 +467,24 @@
                     Cost bound K
                   </span>
                   <input class="exp-input" id="b-K" type="number" placeholder="auto" min="1" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Optional maximum denominator D for rational and quadratic searches. Leave blank for unbounded."
+                  >
+                    Max denominator D
+                  </span>
+                  <input class="exp-input" id="b-D" type="number" placeholder="unbounded" min="1" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Optional maximum squarefree radicand d in ℚ(√d). Leave blank for unbounded."
+                  >
+                    Max radicand d
+                  </span>
+                  <input class="exp-input" id="b-rad" type="number" placeholder="unbounded" min="2" />
                 </label>
                 <label class="exp-field">
                   <span

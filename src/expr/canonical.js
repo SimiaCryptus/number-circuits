@@ -2,10 +2,10 @@ import { evaluate } from './ast.js';
 import { print } from './printer.js';
 
 // Flatten same-operator chains of + and * into n-ary nodes and sort children by (value, string).
-// '^' (not associative/commutative) and '!' (unary) keep their structure; only children are canonicalized.
+// '/', '^' (not associative/commutative) and '!', 'sqrt' (unary) keep their structure; only children are canonicalized.
 export function canonicalize(n) {
   if (n.type === '1') return n;
-  if (n.type === '^' || n.type === '!')
+  if (n.type === '/' || n.type === '^' || n.type === '!' || n.type === 'sqrt')
     return { type: n.type, children: n.children.map(canonicalize) };
   const kids = [];
   for (const c of n.children) {

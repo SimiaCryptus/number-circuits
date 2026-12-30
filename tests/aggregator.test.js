@@ -60,3 +60,26 @@ test('tree mode with factorial: 720 = 3!!', () => {
   const agg = new Aggregator({ N: 720, K: 3, mode: 'tree', ops: { fact: true } }).run();
   ok(agg.store.get(720, 3).trees.includes('(1+1+1)!!'));
 });
+test('rationals: 1/2 at cost 3 and 3/2 at cost 4', () => {
+  const agg = new Aggregator({ N: 10, K: 5, D: 6, ops: { div: true } }).run();
+  eq(agg.best.get('1/2'), 3);
+  eq(agg.best.get('3/2'), 4);
+  eq(treesFor(agg.store, '1/2', 3).length, 1);
+});
+test('quadratics: √2 at cost 2, √2/2 at cost 3, √2-1 at cost 4, φ at cost 8', () => {
+  const agg = new Aggregator({ N: 20, K: 8, D: 6, maxRad: 20, ops: { div: true, sqrt: true } }).run();
+  eq(agg.best.get('0,1,2,1'), 2); // √2
+  eq(agg.best.get('0,1,2,2'), 3); // √2/2
+  eq(agg.best.get('-1,1,2,1'), 4); // -1 + √2 = 1/(1+√2)
+  eq(agg.best.get('1,1,5,2'), 8); // (1 + √5)/2
+});
+test('unbounded N with bounded K: integers + pow reaches huge values', () => {
+  const agg = new Aggregator({ N: null, K: 9, ops: { pow: true } }).run();
+  ok(agg.best.has(3 ** 16), 'expected 3^16 = 43046721 at K<=9');
+});
+test('unbounded N, D, maxRad with bounded K for rationals and quadratics', () => {
+  const rat = new Aggregator({ N: null, D: null, K: 8, ops: { div: true } }).run();
+  ok(rat.best.has('1/12') || rat.best.has('1/9'), 'expected small rationals');
+  const quad = new Aggregator({ N: null, D: null, maxRad: null, K: 6, ops: { div: true, sqrt: true } }).run();
+  ok(quad.best.has('-1,1,2,1'), 'expected sqrt(2)-1');
+});

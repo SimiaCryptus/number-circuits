@@ -49,3 +49,36 @@ test('error: fact disabled', () => {
   }
   throw new Error('expected error');
 });
+test('division parses and prints', () => {
+  const ast = parse('(1+1+1)/(1+1)');
+  eq(evaluate(ast), 1.5);
+  eq(cost(ast), 5);
+  eq(print(ast), '(1+1+1)/(1+1)');
+});
+test('division right-hand parens preserved', () => {
+  eq(print(parse('1/((1+1)/(1+1+1))')), '1/((1+1)/(1+1+1))');
+});
+test('sqrt parses both √ and sqrt()', () => {
+  eq(evaluate(parse('√(1+1)')), Math.SQRT2);
+  eq(evaluate(parse('sqrt(1+1)')), Math.SQRT2);
+  eq(cost(parse('sqrt(1+1)')), 2);
+  eq(print(parse('sqrt(1+1)')), '√(1+1)');
+});
+test('error: div disabled', () => {
+  try {
+    parse('1/(1+1)', { div: false, sqrt: false });
+  } catch (e) {
+    eq(e.pos, 1);
+    return;
+  }
+  throw new Error('expected error');
+});
+test('error: sqrt disabled', () => {
+  try {
+    parse('√(1+1)', { div: true, sqrt: false });
+  } catch (e) {
+    eq(e.pos, 0);
+    return;
+  }
+  throw new Error('expected error');
+});

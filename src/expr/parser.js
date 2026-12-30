@@ -1,4 +1,4 @@
-import { Atom, Add, Mul, Pow, Fact, ALL_OPS } from './ast.js';
+import { Atom, Add, Mul, Div, Pow, Fact, Sqrt, ALL_OPS } from './ast.js';
 
 export class ParseError extends Error {
   constructor(message, pos) {
@@ -8,10 +8,10 @@ export class ParseError extends Error {
 }
 
 // expr    := term ('+' term)*
-// term    := power ('*' power)*
+// term    := power (('*' | '/') power)*
 // power   := postfix ('^' power)?        (right-associative)
 // postfix := factor '!'*
-// factor  := '1' | '(' expr ')'
+// factor  := '1' | '(' expr ')' | '√' factor | 'sqrt' '(' expr ')'
 export function parse(src, ops = ALL_OPS) {
   let i = 0;
   const skip = () => {
@@ -32,9 +32,16 @@ export function parse(src, ops = ALL_OPS) {
   }
   function term() {
     let left = power();
-    while (peek() === '*') {
-      i++;
-      left = Mul(left, power());
+    while (true) {
+      const ch = peek();
+      if (ch === '*') {
+        i++;
+        left = Mul(left, power());
+      } else if (ch === '/') {
+        if (!ops.div) throw new ParseError(`'/' (division) is not enabled`, i);
+        i++;
+        left = Div(left, power());
+      } else break;
     }
     return left;
   }
@@ -61,6 +68,21 @@ export function parse(src, ops = ALL_OPS) {
     if (ch === '1') {
       i++;
       return Atom();
+    }
+    if (ch === '√') {
+      if (!ops.sqrt) throw new ParseError(`'√' (square root) is not enabled`, i);
+      i++;
+      return Sqrt(factor());
+    }
+    if (src.slice(i, i + 4).toLowerCase() === 'sqrt' && !/[a-z0-9_]/i.test(src[i + 4] ?? '')) {
+      if (!ops.sqrt) throw new ParseError(`'sqrt' (square root) is not enabled`, i);
+      i += 4;
+      if (peek() !== '(') throw new ParseError(`Expected '(' after sqrt`, i);
+      i++;
+      const e = expr();
+      if (peek() !== ')') throw new ParseError(`Expected ')'`, i);
+      i++;
+      return Sqrt(e);
     }
     if (ch === '(') {
       i++;

@@ -7,9 +7,9 @@ export function exampleTree(store, v, k) {
   const e = store.get(v, k);
   if (!e) return null;
   if (e.trees && e.trees.length) return parse(e.trees[0]);
-  if (v === 1 && k === 1) return Atom();
+  if ((v === 1 || v === '1') && k === 1) return Atom();
   const d = e.derivations[0];
-  if (d[0] === '!') return node('!', [exampleTree(store, d[1], d[2])]);
+  if (d[0] === '!' || d[0] === 'sqrt') return node(d[0], [exampleTree(store, d[1], d[2])]);
   const [op, x, a, y, b] = d;
   return node(op, [exampleTree(store, x, a), exampleTree(store, y, b)]);
 }
@@ -24,12 +24,12 @@ export function treesFor(store, v, k, limit = 100) {
     let out = [];
     if (e) {
       if (e.trees && e.trees.length) out = e.trees.slice(0, limit * 4).map((s) => parse(s));
-      else if (v === 1 && k === 1) out = [Atom()];
+      else if ((v === 1 || v === '1') && k === 1) out = [Atom()];
       else {
         outer: for (const d of e.derivations) {
-          if (d[0] === '!') {
+          if (d[0] === '!' || d[0] === 'sqrt') {
             for (const t of build(d[1], d[2])) {
-              out.push(node('!', [t]));
+              out.push(node(d[0], [t]));
               if (out.length >= limit * 4) break outer;
             }
             continue;
@@ -37,7 +37,7 @@ export function treesFor(store, v, k, limit = 100) {
           const [op, x, a, y, b] = d;
           const L = build(x, a),
             R = build(y, b);
-          const same = op !== '^' && x === y && a === b;
+          const same = (op === '+' || op === '*') && x === y && a === b;
           for (let i = 0; i < L.length; i++) {
             for (let j = same ? i : 0; j < R.length; j++) {
               out.push(node(op, [L[i], R[j]]));

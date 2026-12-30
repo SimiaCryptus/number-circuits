@@ -16,6 +16,21 @@
   --nc-danger: var(--exp-warning, #f0b35a);
   --nc-glow: color-mix(in oklab, var(--accent) 28%, transparent);
   --nc-gradient: linear-gradient(120deg, var(--accent-2), var(--accent), var(--accent-3));
+
+  /* Topmost-operator palette shared by scatter plot & number listing */
+  --op-mul: var(--accent);
+  --op-add: var(--accent-3);
+  --op-div: var(--accent-2);
+  --op-sqrt: #4ade80;
+  --op-pow: #f472b6;
+  --op-fact: #38bdf8;
+  --op-atom: var(--muted);
+}
+
+html.theme-light {
+  --op-sqrt: #16a34a;
+  --op-pow: #db2777;
+  --op-fact: #0284c7;
 }
 
 /* Optional OKLCH hue override when user adjusts the Circuit Accent Hue slider */
@@ -35,8 +50,8 @@ html.theme-light.has-custom-hue {
 /* ── Stage & Workspace Shell ────────────────────────────────────────────── */
 
 .nc-stage {
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(
       55rem 36rem at 8% -5%,
@@ -51,11 +66,210 @@ html.theme-light.has-custom-hue {
     var(--exp-bg);
 }
 
-.nc-workspace {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: calc(max(12px, env(safe-area-inset-top)) + 52px) clamp(0.85rem, 3vw, 2rem)
-    calc(2.5rem + env(safe-area-inset-bottom));
+.nc-chart-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating bottom-right domain & zoom bar */
+.nc-stage-controls {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: var(--exp-radius-pill);
+  background: var(--exp-glass);
+  border: 1px solid var(--exp-border);
+  box-shadow: var(--exp-shadow-sm);
+  backdrop-filter: var(--exp-blur);
+}
+
+.nc-domain-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nc-stage-sep {
+  width: 1px;
+  height: 1.1rem;
+  background: var(--exp-border);
+}
+
+/* ── Floating, Draggable, Resizable, Collapsible Panels ─────────────────── */
+
+.nc-float {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--exp-glass-strong);
+  border: 1px solid var(--exp-border-strong);
+  border-radius: var(--exp-radius-lg);
+  box-shadow: var(--exp-shadow);
+  backdrop-filter: var(--exp-blur);
+  overflow: hidden;
+  min-width: 240px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 70px);
+}
+
+.nc-float[hidden] {
+  display: none;
+}
+
+.nc-float.is-collapsed {
+  height: auto !important;
+  min-height: 0;
+}
+
+.nc-float.is-collapsed .nc-float-body,
+.nc-float.is-collapsed .nc-float-resize {
+  display: none;
+}
+
+/* Default floating positions */
+.nc-float-table {
+  top: 64px;
+  left: 14px;
+  width: min(370px, calc(100vw - 28px));
+  height: min(460px, calc(100dvh - 130px));
+}
+
+.nc-float-detail {
+  top: 64px;
+  right: 14px;
+  width: min(390px, calc(100vw - 28px));
+  height: min(500px, calc(100dvh - 130px));
+}
+
+.nc-float-calc {
+  top: 64px;
+  left: min(400px, 18vw);
+  width: min(480px, calc(100vw - 28px));
+  height: min(480px, calc(100dvh - 130px));
+}
+
+.nc-float-records {
+  bottom: 58px;
+  right: 14px;
+  width: min(300px, calc(100vw - 28px));
+  height: min(320px, calc(100dvh - 150px));
+}
+
+.nc-float-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: color-mix(in oklab, var(--exp-surface-elevated) 75%, transparent);
+  border-bottom: 1px solid var(--exp-border);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.nc-float-head.is-dragging {
+  cursor: grabbing;
+}
+
+.nc-float.is-collapsed .nc-float-head {
+  border-bottom: 0;
+}
+
+.nc-float-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--exp-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nc-float-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nc-float-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--exp-text-muted);
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--exp-transition),
+    color var(--exp-transition),
+    border-color var(--exp-transition);
+}
+
+.nc-float-btn:hover {
+  background: color-mix(in oklab, var(--accent) 18%, var(--exp-surface-elevated));
+  border-color: var(--exp-border);
+  color: var(--exp-text);
+}
+
+.nc-float-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.75rem 0.9rem;
+}
+
+.nc-float-body-table {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nc-float-body-table .nc-table-scroll {
+  flex: 1 1 auto;
+  max-height: none;
+}
+
+.nc-float-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 2;
+}
+
+.nc-float-resize::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--exp-text-muted);
+  border-bottom: 2px solid var(--exp-text-muted);
+  opacity: 0.55;
+  border-radius: 1px;
+}
+
+.nc-float-resize:hover::after {
+  opacity: 1;
+  border-color: var(--accent);
 }
 
 /* HUD active view tab */
@@ -468,26 +682,81 @@ ul.reps li:hover {
   font-weight: 700;
 }
 
-#b-table td:nth-child(3) {
+#b-table td:nth-child(4) {
   color: var(--exp-text-muted);
 }
 
 #b-table tbody tr {
+  --row-op: var(--accent);
   cursor: pointer;
   transition: background var(--exp-transition);
 }
 
-#b-table tbody tr:nth-child(even) {
-  background: color-mix(in oklab, var(--exp-surface-elevated) 28%, transparent);
+#b-table tbody tr[data-op='mul'] { --row-op: var(--op-mul); }
+#b-table tbody tr[data-op='add'] { --row-op: var(--op-add); }
+#b-table tbody tr[data-op='div'] { --row-op: var(--op-div); }
+#b-table tbody tr[data-op='sqrt'] { --row-op: var(--op-sqrt); }
+#b-table tbody tr[data-op='pow'] { --row-op: var(--op-pow); }
+#b-table tbody tr[data-op='fact'] { --row-op: var(--op-fact); }
+#b-table tbody tr[data-op='atom'] { --row-op: var(--op-atom); }
+
+#b-table tbody tr[data-op] {
+  background: color-mix(in oklab, var(--row-op) 8%, transparent);
 }
 
-#b-table tbody tr:hover {
-  background: color-mix(in oklab, var(--accent) 14%, transparent);
+#b-table tbody tr[data-op]:nth-child(even) {
+  background: color-mix(in oklab, var(--row-op) 12%, transparent);
+}
+
+#b-table tbody tr[data-op] td:first-child {
+  box-shadow: inset 3px 0 0 var(--row-op);
+}
+
+#b-table tbody tr[data-op] td:nth-child(2) {
+  color: var(--row-op);
+}
+
+#b-table tbody tr:hover,
+#b-table tbody tr[data-op]:hover {
+  background: color-mix(in oklab, var(--row-op) 22%, transparent);
 }
 
 #b-table tbody tr:hover td:first-child {
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 4px 0 0 var(--row-op);
 }
+
+.nc-ops-cell {
+  white-space: nowrap;
+}
+
+.nc-op-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  vertical-align: middle;
+}
+
+.nc-op-icon {
+  --op-c: var(--op-atom);
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  font: 800 0.72rem var(--exp-font-mono);
+  line-height: 1;
+  color: var(--op-c);
+  background: color-mix(in oklab, var(--op-c) 18%, var(--exp-surface-elevated));
+  border: 1px solid color-mix(in oklab, var(--op-c) 55%, transparent);
+}
+
+.nc-op-icon[data-op='mul'] { --op-c: var(--op-mul); }
+.nc-op-icon[data-op='add'] { --op-c: var(--op-add); }
+.nc-op-icon[data-op='div'] { --op-c: var(--op-div); }
+.nc-op-icon[data-op='sqrt'] { --op-c: var(--op-sqrt); }
+.nc-op-icon[data-op='pow'] { --op-c: var(--op-pow); }
+.nc-op-icon[data-op='fact'] { --op-c: var(--op-fact); }
+.nc-op-icon[data-op='atom'] { --op-c: var(--op-atom); }
 
 #b-table td.expr {
   font-family: var(--exp-font-mono);
@@ -514,10 +783,63 @@ ul.reps li:hover {
   background: var(--exp-surface-elevated);
 }
 
+.nc-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.nc-chart-head .nc-card-title {
+  margin: 0;
+}
+
+.nc-chart-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nc-zoom-badge {
+  font: 600 0.72rem var(--exp-font-mono);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--exp-radius-pill);
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 16%, var(--exp-surface-elevated));
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+.nc-chart-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  font: 600 0.9rem var(--exp-font-mono);
+  line-height: 1;
+  color: var(--exp-text);
+  background: var(--exp-surface-elevated);
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-radius-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--exp-transition),
+    background var(--exp-transition);
+}
+
+.nc-chart-btn:hover,
+.nc-chart-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 18%, var(--exp-surface-elevated));
+}
+
 .nc-chart-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 520 / 280;
-  min-height: 190px;
+  min-height: 210px;
 }
 
 .nc-chart {
@@ -526,6 +848,307 @@ ul.reps li:hover {
   height: 100%;
   touch-action: none;
   border-radius: var(--exp-radius-sm);
+}
+
+.nc-chart-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  min-width: 185px;
+  max-width: 300px;
+  max-height: min(65vh, 360px);
+  overflow: hidden;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--exp-radius-md);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 95%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--exp-border));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  color: var(--exp-text);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.nc-tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.nc-tip-val {
+  font: 700 0.95rem var(--exp-font-mono);
+  color: var(--exp-text);
+}
+
+.nc-tip-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--exp-radius-pill);
+}
+
+.nc-tip-int {
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+.nc-tip-rat {
+  color: var(--accent-2);
+  background: color-mix(in oklab, var(--accent-2) 18%, transparent);
+}
+
+.nc-tip-quad {
+  color: var(--accent-3);
+  background: color-mix(in oklab, var(--accent-3) 18%, transparent);
+}
+
+.nc-tip-dec {
+  font: 500 0.74rem var(--exp-font-mono);
+  color: var(--exp-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.nc-tip-stats {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--exp-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.nc-tip-stats strong {
+  color: var(--exp-text);
+  font-family: var(--exp-font-mono);
+}
+
+.nc-tip-expr {
+  font: 500 0.76rem var(--exp-font-mono);
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--exp-bg) 65%, transparent);
+  border: 1px solid var(--exp-border);
+  overflow-wrap: anywhere;
+  margin-bottom: 0.2rem;
+}
+
+.nc-tip-poly {
+  font: 500 0.72rem var(--exp-font-mono);
+  color: var(--accent-3);
+  margin-bottom: 0.15rem;
+}
+
+.nc-tip-note {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  background: color-mix(in oklab, var(--accent-2) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent-2) 35%, transparent);
+  border-radius: 4px;
+  padding: 0.2rem 0.42rem;
+  margin-bottom: 0.25rem;
+}
+
+.nc-tip-note-nonmin {
+  color: var(--exp-text-muted);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 65%, transparent);
+  border-color: var(--exp-border);
+}
+
+.nc-detail-note {
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  color: var(--accent-2) !important;
+  background: color-mix(in oklab, var(--accent-2) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent-2) 32%, transparent);
+  border-radius: var(--exp-radius-sm);
+  padding: 0.35rem 0.6rem;
+}
+
+.nc-tip-hint {
+  font-size: 0.66rem;
+  color: var(--exp-text-muted);
+  opacity: 0.85;
+}
+
+/* Compact circuit tree inside hover tooltip */
+.nc-tip-tree {
+  margin: 0.3rem 0 0.25rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--exp-bg) 55%, transparent);
+  border: 1px solid var(--exp-border);
+  font-family: var(--exp-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.nc-tip-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nc-tip-tree li > ul {
+  padding-left: 0.55rem;
+}
+
+.nc-tip-tree li {
+  position: relative;
+  padding: 0.08rem 0 0.08rem 0.75rem;
+  white-space: nowrap;
+}
+
+.nc-tip-tree li::before,
+.nc-tip-tree li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  border: 0 solid color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+.nc-tip-tree li::before {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1.5px;
+}
+
+.nc-tip-tree li::after {
+  top: 0.62rem;
+  width: 0.55rem;
+  border-top-width: 1.5px;
+}
+
+.nc-tip-tree li:last-child::before {
+  bottom: auto;
+  height: 0.62rem;
+}
+
+.nc-tip-tree > ul > li {
+  padding-left: 0;
+}
+
+.nc-tip-tree > ul > li::before,
+.nc-tip-tree > ul > li::after {
+  content: none;
+}
+
+.nc-tt-op {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--exp-on-accent);
+  background: var(--nc-gradient);
+  vertical-align: middle;
+}
+
+.nc-tt-val {
+  font-weight: 700;
+  color: var(--exp-text);
+  vertical-align: middle;
+}
+
+.nc-tt-atoms {
+  margin-left: 0.35rem;
+  font-size: 0.66rem;
+  color: var(--exp-text-muted);
+  vertical-align: middle;
+}
+
+.nc-tt-exact {
+  margin-left: 0.35rem;
+  font-size: 0.66rem;
+  color: var(--accent-2);
+  vertical-align: middle;
+}
+
+.nc-tt-leaf {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.nc-chart-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--exp-text-muted);
+  text-align: center;
+}
+
+/* Domain switcher & kind indicators */
+.nc-domain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.nc-domain-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--exp-text-muted);
+  margin-right: 0.15rem;
+}
+
+.nc-domain-btn {
+  font: 600 0.76rem var(--exp-font-mono);
+  padding: 0.24rem 0.58rem;
+  border-radius: var(--exp-radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--exp-text-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--exp-transition),
+    background var(--exp-transition),
+    color var(--exp-transition);
+}
+
+.nc-domain-btn:hover {
+  border-color: var(--accent);
+  color: var(--exp-text);
+}
+
+.nc-domain-btn.active {
+  background: color-mix(in oklab, var(--accent) 22%, var(--exp-surface-elevated));
+  border-color: var(--accent);
+  color: var(--exp-text);
+  font-weight: 600;
+}
+
+.nc-kind-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+}
+
+.nc-kind-rat {
+  background: var(--accent-2);
+}
+
+.nc-kind-quad {
+  background: var(--accent-3);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.nc-detail-dec {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--exp-text-muted);
 }
 
 #b-detail {
